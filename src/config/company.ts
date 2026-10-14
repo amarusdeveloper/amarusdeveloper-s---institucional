@@ -55,7 +55,7 @@ export const COMPANY_CONFIG = {
 
   // Contatos comerciais (edite aqui para atualizar em todo o site)
   contacts: {
-    // Número do WhatsApp internacional sem símbolos (Ex: 5511987654321)
+    // Campo único para atualizar o WhatsApp: código do país + DDD + número, sem símbolos.
     whatsappRaw: '5511987654321',
     whatsappFormatted: '+55 (11) 98765-4321',
     primaryEmail: 'contato@amarutecnologia.com.br',

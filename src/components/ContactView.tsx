@@ -6,6 +6,17 @@ interface ContactViewProps {
   onBackToHome: () => void;
 }
 
+interface ProposalSubmission {
+  name: string;
+  company: string;
+  contactInfo: string;
+  solutionType: string;
+  urgency: string;
+  description: string;
+}
+
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'https://amaru-orcamentos-api.onrender.com').replace(/\/$/, '');
+
 export const ContactView: React.FC<ContactViewProps> = ({ initialServiceId, onBackToHome }) => {
   const [name, setName] = useState('');
   const [company, setCompany] = useState('');
@@ -18,7 +29,8 @@ export const ContactView: React.FC<ContactViewProps> = ({ initialServiceId, onBa
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [submittedData, setSubmittedData] = useState<any>(null);
+  const [submittedData, setSubmittedData] = useState<ProposalSubmission | null>(null);
+  const [submitError, setSubmitError] = useState('');
 
   const validate = () => {
     const newErrors: Record<string, string> = {};
@@ -43,28 +55,44 @@ export const ContactView: React.FC<ContactViewProps> = ({ initialServiceId, onBa
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
 
     setIsSubmitting(true);
+    setSubmitError('');
 
-    // Simulate reliable dispatch & formulate WhatsApp structured handoff
-    setTimeout(() => {
-      const payload = {
-        name: name.trim(),
-        company: company.trim() || 'Não informada',
-        contactInfo: contactInfo.trim(),
-        solutionType,
-        urgency,
-        description: description.trim(),
-        date: new Date().toLocaleString('pt-BR')
-      };
+    const payload: ProposalSubmission = {
+      name: name.trim(),
+      company: company.trim() || 'Não informada',
+      contactInfo: contactInfo.trim(),
+      solutionType,
+      urgency,
+      description: description.trim()
+    };
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...payload, consent })
+      });
+
+      if (!response.ok) {
+        const result = await response.json().catch(() => null);
+        const detail = typeof result?.detail === 'string' ? result.detail : null;
+        throw new Error(detail || 'Não foi possível enviar sua solicitação. Tente novamente em alguns instantes.');
+      }
 
       setSubmittedData(payload);
-      setIsSubmitting(false);
       setIsSubmitted(true);
-    }, 700);
+    } catch (error) {
+      setSubmitError(error instanceof Error
+        ? error.message
+        : 'Não foi possível enviar sua solicitação. Verifique sua conexão e tente novamente.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const getSolutionLabel = (id: string) => {
@@ -174,27 +202,29 @@ ${submittedData.description}`;
                   Solicitação Registrada com Sucesso!
                 </h3>
                 <p className="text-sm text-slate-300 max-w-lg mx-auto">
-                  Recebemos seus dados e iniciaremos a análise técnica da sua solicitação. Retornaremos pelo contato informado ({submittedData?.contactInfo}) em até 1 dia útil.
+                  Sua solicitação foi enviada para a equipe comercial. Retornaremos pelo contato informado ({submittedData?.contactInfo}) em até 1 dia útil.
                 </p>
               </div>
 
               {/* Functional WhatsApp Bridge Button */}
-              <div className="p-6 bg-slate-950 rounded-lg border border-slate-800 max-w-lg mx-auto text-left space-y-4">
-                <div className="text-xs font-semibold text-slate-300">
-                  Quer acelerar a resposta? Envie o resumo agora mesmo para o WhatsApp da Amaru:
+              {COMPANY_CONFIG.contacts.whatsappRaw && (
+                <div className="p-6 bg-slate-950 rounded-lg border border-slate-800 max-w-lg mx-auto text-left space-y-4">
+                  <div className="text-xs font-semibold text-slate-300">
+                    Quer acelerar a resposta? Envie o resumo agora mesmo para o WhatsApp da Amaru:
+                  </div>
+                  <a
+                    href={buildWhatsAppLink(buildSubmittedWhatsAppText())}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded transition-colors whitespace-nowrap"
+                  >
+                    <span>Enviar Resumo para o WhatsApp da Amaru</span>
+                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </a>
                 </div>
-                <a
-                  href={buildWhatsAppLink(buildSubmittedWhatsAppText())}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded transition-colors whitespace-nowrap"
-                >
-                  <span>Enviar Resumo para o WhatsApp da Amaru</span>
-                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                  </svg>
-                </a>
-              </div>
+              )}
 
               <div className="pt-4">
                 <button
@@ -355,6 +385,12 @@ ${submittedData.description}`;
                   <span className="text-[11px] text-red-400 block mt-1">{errors.consent}</span>
                 )}
               </div>
+
+              {submitError && (
+                <p role="alert" className="rounded border border-red-500/40 bg-red-950/30 px-4 py-3 text-sm text-red-300">
+                  {submitError}
+                </p>
+              )}
 
               {/* Action Buttons */}
               <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
