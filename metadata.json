@@ -1,0 +1,6 @@
+{
+  "name": "Amaru Tecnologia — Soluções Digitais & Sistemas",
+  "description": "Site institucional e comercial da Amaru Tecnologia. Desenvolvimento de sites profissionais, sistemas sob medida, automação de processos e soluções com IA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
