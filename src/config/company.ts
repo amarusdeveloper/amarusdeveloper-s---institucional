@@ -215,7 +215,7 @@ export const COMPANY_CONFIG = {
         'Painel de liquidação para conciliação financeira precisa'
       ],
       businessImpact: 'Resolve o gargalo crítico de empresas que intermediam serviços (salões, consultórios, plataformas) e gastam dias fechando contas manuais de repasse.',
-      imagePath: '/src/assets/images/saas_financial_infrastructure_1792001021841.jpg',
+      imagePath: '/images/saas_financial_infrastructure_1792001021841.jpg',
       whatsappInquiry: 'Olá! Gostaria de mais informações sobre o projeto de Plataforma de Gestão e Repasse de Pagamentos da Amaru Tecnologia.'
     },
     {
@@ -232,7 +232,7 @@ export const COMPANY_CONFIG = {
         'Métricas precisas de tempo de espera e velocidade de atendimento'
       ],
       businessImpact: 'Elimina aglomerações e desorganização física em recepções de clínicas, laboratórios, cartórios e centros de serviços.',
-      imagePath: '/src/assets/images/saas_presence_queue_engine_1792001021395.jpg',
+      imagePath: '/images/saas_presence_queue_engine_1792001021395.jpg',
       whatsappInquiry: 'Olá! Gostaria de mais informações sobre o projeto de Plataforma de Gestão de Presença e Chamadas da Amaru Tecnologia.'
     }
   ] as SaaSProduct[],

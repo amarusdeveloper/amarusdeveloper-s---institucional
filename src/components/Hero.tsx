@@ -82,7 +82,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact, onExploreServices }) 
             <div className="relative rounded-lg overflow-hidden border border-slate-800 bg-slate-900 shadow-2xl">
               {!imageError ? (
                 <img
-                  src="/src/assets/images/hero_architecture_tech_1792001021305.jpg"
+                  src="/images/hero_architecture_tech_1792001021305.jpg"
                   alt="Ambiente profissional de engenharia e tecnologia da Amaru Tecnologia"
                   referrerPolicy="no-referrer"
                   className="w-full h-auto object-cover aspect-[16/9] lg:aspect-[4/3] brightness-95 contrast-105"
