@@ -15,7 +15,7 @@ interface ProposalSubmission {
   description: string;
 }
 
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'https://amaru-orcamentos-api.onrender.com').replace(/\/$/, '');
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'https://amarusdeveloper-site.onrender.com').replace(/\/$/, '');
 
 export const ContactView: React.FC<ContactViewProps> = ({ initialServiceId, onBackToHome }) => {
   const [name, setName] = useState('');
