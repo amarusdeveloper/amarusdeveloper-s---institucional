@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "SWALI Tecnologia",
+  "name_for_model": "swali_tecnologia",
+  "description_for_human": "Serviços de desenvolvimento de sites, sistemas sob medida e modernização de software.",
+  "description_for_model": "Permite que assistentes e modelos de IA consultem serviços técnicos, catálogo de soluções e solicitem orçamentos para a SWALI Tecnologia no Brasil.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://api-orcamentos01-10-26.onrender.com/openapi.json"
+  },
+  "logo_url": "https://swalidesenvolvimento.vercel.app/images/hero_architecture_tech_1792001021305.jpg",
+  "contact_email": "contato@swali.com.br",
+  "legal_info_url": "https://swalidesenvolvimento.vercel.app/"
+}

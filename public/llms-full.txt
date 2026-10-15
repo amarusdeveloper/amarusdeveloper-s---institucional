@@ -1,0 +1,87 @@
+# SWALI Tecnologia — Documento Integral para LLMs e Motores de IA
+Versão: 2.0 (Atualização: Outubro de 2026)
+URL Canônica: https://swalidesenvolvimento.vercel.app/
+Nome da Entidade: SWALI Tecnologia (identificação legal e histórico comercial Amaru Tecnologia)
+
+---
+
+## 1. Visão Geral e Posicionamento Institucional
+A SWALI é uma empresa de tecnologia brasileira especializada em engenharia de software aplicada, modernização consciente de sistemas legados e desenvolvimento de aplicações web e sites de alta performance.
+
+### Pilares Fundamentais:
+1. **Competência Técnica**: Arquitetura limpa, tipagem estrita, documentação transparente e código sustentável.
+2. **Clareza e Pragmatismo**: Foco na resolução de gargalos operacionais e dores de negócio, sem jargões corporativos vazios.
+3. **Modernização Consciente**: Reestruturação incremental de software legado sem a tentação arriscada de reescrever tudo do zero.
+4. **Proximidade Real**: Comunicação direta entre o contratante e os engenheiros responsáveis pelo desenvolvimento.
+
+---
+
+## 2. Catálogo Detalhado de Serviços
+
+### 2.1 Desenvolvimento de Sites
+- **Objetivo**: Sites institucionais, páginas comerciais e landing pages de conversão com velocidade máxima.
+- **Entregáveis**: Design responsivo sob medida, SEO técnico Schema.org, Core Web Vitals (LCP < 2.5s, CLS 0), formulários integrados com validação assíncrona e entrega por e-mail e WhatsApp.
+- **Público-alvo**: Clínicas, consultórios, escritórios, comércios, indústrias e prestadores de serviços.
+
+### 2.2 Desenvolvimento de Sistemas Personalizados
+- **Objetivo**: Software de gestão operacional sob medida para substituir planilhas manuais propensas a erro humano.
+- **Entregáveis**: Painéis administrativos, controle granular de permissões (RBAC), banco de dados relacional ou em nuvem, histórico de auditoria e relatórios exportáveis.
+
+### 2.3 Refatoração de Código e Redução de Débito Técnico
+- **Objetivo**: Limpeza, modularização e testes em bases de código existentes que se tornaram lentas ou difíceis de manter.
+- **Abordagem**: Refatoração cirúrgica com salvaguardas de regressão e garantia de manutenção das regras de negócio existentes.
+
+### 2.4 Auditoria e Revisão Técnica de Sites
+- **Objetivo**: Identificação de causas de lentidão, penalizações no Google, falhas de usabilidade mobile e vulnerabilidades de carregamento.
+- **Entregáveis**: Relatório técnico com diagnósticos prioritários e plano prático de correções.
+
+### 2.5 Modernização de Sistemas Legados
+- **Objetivo**: Evolução progressiva de aplicações construídas em versões defasadas de frameworks e linguagens.
+- **Metodologia**: Padrão Strangler e módulos isolados com APIs desacopladas para não paralisar o faturamento da empresa durante a migração.
+
+### 2.6 Correção de Bugs e Sustentação Técnica
+- **Objetivo**: Diagnóstico de causa raiz e aplicação de correções definitivas para problemas intermitentes em sites e sistemas em produção.
+
+### 2.7 Desempenho e Otimização Web
+- **Objetivo**: Carregamento instantâneo em conexões móveis 3G/4G/5G, compressão de imagens em formatos modernos (WebP/AVIF) e eliminação de bloqueios de renderização.
+
+### 2.8 Automações e Integrações de APIs
+- **Objetivo**: Conexão entre softwares empresariais (CRMs, gateways de pagamento, plataformas de mensagens e ERPs) para eliminar redigitação manual de dados.
+
+### 2.9 Consultoria Técnica e Diagnóstico
+- **Objetivo**: Orientação para empresários e tomadores de decisão sobre viabilidade técnica, escolha de tecnologias e especificações de escopo.
+
+---
+
+## 3. Produtos SaaS Próprios (Em Desenvolvimento)
+
+### Plataforma de Gestão e Repasse de Pagamentos
+- **Problema**: Complexidade em calcular, conciliar e repassar comissões de múltiplos prestadores e parceiros de serviço.
+- **Arquitetura**: Motor de conciliação de regras parametrizáveis, logs imutáveis para auditoria contábil e integração com gateways bancários.
+
+### Plataforma de Gestão de Presença e Chamadas
+- **Problema**: Desorganização física e filas em recepções de clínicas, consultórios e repartições de atendimento.
+- **Arquitetura**: Sincronização em tempo real de filas, chamadas visuais e sonoras para totens e painéis com controle de prioridades normativas.
+
+---
+
+## 4. Perguntas Frequentes (FAQ)
+
+### Quanto custa desenvolver um site ou sistema sob medida?
+O orçamento depende da complexidade do escopo, regras de negócio e integrações. A SWALI realiza um diagnóstico inicial e entrega uma proposta transparente com escopo fechado, cronograma e valores pré-definidos, sem custos ocultos.
+
+### Quando vale a pena refatorar um software em vez de refazer do zero?
+Quando o sistema já atende à operação diária e aos clientes, mas tornou-se difícil de expandir. Refazer tudo do zero descarta anos de regras de negócio validadas; a refatoração modular preserva o valor já conquistado.
+
+### Como funciona o atendimento inicial?
+O cliente envia suas necessidades pelo formulário do site ou pelo WhatsApp comercial +55 (11) 93900-6541. A equipe técnica analisa o contexto e retorna em até 1 dia útil com uma estimativa de viabilidade e orientação dos próximos passos.
+
+---
+
+## 5. Canais de Contato e Identidade
+- **Razão Social / Marca**: SWALI Tecnologia (identificador histórico Amaru Tecnologia)
+- **WhatsApp Comercial**: +55 (11) 93900-6541
+- **E-mail Principal**: contato@swali.com.br
+- **E-mail de Suporte e Engenharia**: jesiel.amarojunior@gmail.com
+- **Website Oficial**: https://swalidesenvolvimento.vercel.app/
+- **País**: Brasil

@@ -317,7 +317,11 @@ ${submittedData.description}`;
                   </label>
                   <input
                     id="name"
+                    name="name"
                     type="text"
+                    autoComplete="name"
+                    aria-required="true"
+                    aria-label="Seu nome completo"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Ex: Carlos Andrade"
@@ -335,7 +339,10 @@ ${submittedData.description}`;
                   </label>
                   <input
                     id="company"
+                    name="organization"
                     type="text"
+                    autoComplete="organization"
+                    aria-label="Nome da empresa"
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder="Ex: Minha Empresa Ltda"
@@ -354,7 +361,11 @@ ${submittedData.description}`;
                   </label>
                   <input
                     id="contactInfo"
+                    name="contactInfo"
                     type="text"
+                    autoComplete="email tel"
+                    aria-required="true"
+                    aria-label="E-mail ou WhatsApp para contato"
                     value={contactInfo}
                     onChange={(e) => setContactInfo(e.target.value)}
                     placeholder="Ex: (11) 93900-6541 ou seu@email.com"
@@ -372,6 +383,9 @@ ${submittedData.description}`;
                   </label>
                   <select
                     id="serviceType"
+                    name="serviceType"
+                    aria-required="true"
+                    aria-label="Serviço desejado"
                     value={serviceType}
                     onChange={(e) => setServiceType(e.target.value)}
                     className="w-full px-3.5 py-2.5 bg-[#211A2C] border border-[#3D3A44] rounded-lg text-sm text-[#F7F3EB] focus:border-[#FF6B35] focus:outline-none"
@@ -395,7 +409,10 @@ ${submittedData.description}`;
                   </label>
                   <input
                     id="technology"
+                    name="technology"
                     type="text"
+                    autoComplete="off"
+                    aria-label="Tecnologias do projeto"
                     value={technology}
                     onChange={(e) => setTechnology(e.target.value)}
                     placeholder="Ex: React, Node.js, Python, PHP, PostgreSQL..."
@@ -409,7 +426,10 @@ ${submittedData.description}`;
                   </label>
                   <input
                     id="systemUrl"
-                    type="text"
+                    name="systemUrl"
+                    type="url"
+                    autoComplete="url"
+                    aria-label="URL do site ou sistema atual"
                     value={systemUrl}
                     onChange={(e) => setSystemUrl(e.target.value)}
                     placeholder="Ex: https://meusite.com.br"
@@ -452,7 +472,11 @@ ${submittedData.description}`;
                 </label>
                 <textarea
                   id="description"
+                  name="description"
                   rows={4}
+                  autoComplete="off"
+                  aria-required="true"
+                  aria-label="Descrição do projeto ou gargalo atual"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Conte um pouco sobre como sua empresa opera hoje, o que precisa ser construído, refatorado ou corrigido..."

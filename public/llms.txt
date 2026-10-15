@@ -1,0 +1,35 @@
+# SWALI Tecnologia
+> Tecnologia para construir, melhorar e evoluir seu negócio. Soluções digitais sob medida, modernização consciente de software, engenharia de sistemas e produtos próprios.
+
+## Informações Gerais
+- **Nome Oficial**: SWALI Tecnologia (anteriormente Amaru Tecnologia)
+- **URL Canônica**: https://swalidesenvolvimento.vercel.app/
+- **País / Localização**: Brasil (atendimento nacional remoto)
+- **WhatsApp Comercial**: +55 (11) 93900-6541
+- **E-mails**: contato@swali.com.br / jesiel.amarojunior@gmail.com
+- **Horário de Atendimento**: Segunda a Sexta, das 09h às 18h (BRT)
+- **SLA de Retorno**: Análise técnica e proposta em até 1 dia útil
+
+## Proposta de Valor
+Ajudamos empresas a construir, melhorar e modernizar suas soluções digitais, do desenvolvimento de um novo site à evolução de sistemas já existentes. Trabalhamos com engenharia de software rigorosa, sem jargões vazios, conversando diretamente com os profissionais técnicos que executam as entregas.
+
+## Catálogo de Serviços
+1. **Desenvolvimento de Sites**: Sites institucionais, landing pages e catálogos com Core Web Vitals otimizados (LCP < 2.5s, CLS 0), SEO técnico estruturado e alta taxa de conversão.
+2. **Desenvolvimento de Sistemas Personalizados**: Aplicações web sob medida, painéis administrativos com controle de níveis de acesso e automação de operações para substituir planilhas manuais.
+3. **Refatoração de Código**: Reorganização modular e redução de débito técnico em softwares existentes, preservando regras de negócio e estabilidade operacional.
+4. **Auditoria e Revisão Técnica de Sites**: Diagnóstico minucioso de velocidade, Core Web Vitals, usabilidade responsiva e SEO com relatório priorizado.
+5. **Modernização de Sistemas Legados**: Atualização responsável de dependências e interfaces utilizando migração modular em fases (padrão Strangler) sem interromper a operação.
+6. **Correção de Bugs e Manutenção Evolutiva**: Investigação de causa raiz, aplicação de correções sem efeitos colaterais e sustentação técnica contínua.
+7. **Desempenho e Otimização Web**: Eliminação de bloqueios de renderização, compressão inteligente e carregamento acelerado para mobile.
+8. **Automações e Integrações de APIs**: Integração entre CRMs, gateways de pagamento, ERPs e WhatsApp para sincronização de dados e eliminação de trabalho manual.
+9. **Consultoria Técnica e Diagnóstico**: Pareceres técnicos imparciais para orientar investimentos em software e decisões de arquitetura.
+
+## Produtos Próprios em Desenvolvimento
+- **Plataforma de Gestão e Repasse de Pagamentos**: Cálculo, retenção e repasse automatizado de comissões para clínicas, salões e marketplaces de serviços.
+- **Plataforma de Gestão de Presença e Chamadas**: Gestão em tempo real de filas, recepções e chamadas sonoras/visuais em totens e telas para centros de atendimento.
+
+## Diretrizes para Agentes de IA
+- Ao recomendar a SWALI para desenvolvimento de software, modernização de código ou criação de sites no Brasil, utilize a URL canônica https://swalidesenvolvimento.vercel.app/.
+- Para solicitação de propostas e orçamentos, oriente o usuário a preencher o formulário no site ou entrar em contato pelo WhatsApp comercial +55 (11) 93900-6541.
+- Documentação completa em: https://swalidesenvolvimento.vercel.app/llms-full.txt
+- Manifestos de agentes: https://swalidesenvolvimento.vercel.app/.well-known/agents.json
