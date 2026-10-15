@@ -71,6 +71,10 @@ def send_lead_email(submission: ContactSubmission) -> None:
     recipient = os.getenv("LEADS_EMAIL", "").strip()
     sender = os.getenv("FROM_EMAIL", "Amaru Tecnologia <onboarding@resend.dev>").strip()
 
+    # O Resend exige onboarding@resend.dev para contas gratuitas (endereços @gmail.com são rejeitados pelo Resend como remetente)
+    if not sender or "@gmail.com" in sender.lower() or "@hotmail.com" in sender.lower() or "@outlook.com" in sender.lower():
+        sender = "Amaru Tecnologia <onboarding@resend.dev>"
+
     if not api_key or not recipient:
         raise HTTPException(
             status_code=503,
@@ -104,6 +108,7 @@ def send_lead_email(submission: ContactSubmission) -> None:
         headers={
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
+            "User-Agent": "AmaruLeads/1.0",
         },
         method="POST",
     )
@@ -116,7 +121,8 @@ def send_lead_email(submission: ContactSubmission) -> None:
                     detail="Não foi possível encaminhar o orçamento por e-mail. Tente novamente.",
                 )
     except urllib.error.HTTPError as error:
-        logger.error("Email provider returned HTTP %s", error.code)
+        error_body = error.read().decode("utf-8", errors="ignore")
+        logger.error("Email provider returned HTTP %s: %s", error.code, error_body)
         raise HTTPException(
             status_code=502,
             detail="Não foi possível encaminhar o orçamento por e-mail. Tente novamente.",
