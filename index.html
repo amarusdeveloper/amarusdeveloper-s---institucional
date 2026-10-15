@@ -28,12 +28,22 @@
     <meta name="twitter:description" content="Desenvolvimento de sites profissionais, sistemas sob medida e modernização de software para empresas." />
     <meta name="twitter:image" content="https://swalidesenvolvimento.vercel.app/images/hero_architecture_tech_1792001021305.jpg" />
 
-    <!-- Descoberta para LLMs e Agentes de IA -->
+    <!-- Descoberta para LLMs, Agentes de IA e MCP -->
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Summary" />
     <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Full LLM Documentation" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link rel="agents" type="application/json" href="/agents.json" />
+    <link rel="agent-card" type="application/json" href="/agent-card.json" />
+    <link rel="mcp-server-card" type="application/json" href="/mcp/server-card.json" />
+    <link rel="agent-skills" type="application/json" href="/agent-skills/index.json" />
+    <link rel="webmcp-tools" type="application/json" href="/webmcp/tools.json" />
+    <link rel="ai-plugin" type="application/json" href="/ai-plugin.json" />
 
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230F172A'/><path d='M8 24 L16 8 L24 24 M11 19 L21 19' stroke='%233B82F6' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/><circle cx='16' cy='13' r='2' fill='%2360A5FA'/></svg>" />
+    <!-- Favicon e Ícones da Marca SWALI Tecnologia (S estilizado em âmbar #FF6B35 e roxo #211A2C) -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23211A2C' stroke='%233D3A44' stroke-width='1'/><path d='M22 10H13C11.3431 10 10 11.3431 10 13V14C10 15.6569 11.3431 17 13 17H19C20.6569 17 22 18.3431 22 20V21C22 22.6569 20.6569 24 19 24H10' stroke='%23FF6B35' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/><circle cx='22' cy='10' r='2' fill='%23B7A5FF'/><circle cx='10' cy='24' r='2' fill='%23B7A5FF'/></svg>" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -155,18 +165,29 @@
     }
     </script>
   </head>
-  <body class="bg-slate-950 text-slate-100 antialiased selection:bg-blue-600 selection:text-white">
+  <body class="bg-[#211A2C] text-[#F7F3EB] antialiased selection:bg-[#FF6B35] selection:text-white">
     <!-- Conteúdo Estruturado e Semântico Inicial (Rastreado por Crawlers e Motores de IA) -->
     <div id="root">
-      <header class="py-4 border-b border-slate-800 bg-slate-900 px-6">
+      <header class="py-4 border-b border-[#3D3A44]/60 bg-[#211A2C] px-6">
         <nav aria-label="Navegação Principal" class="max-w-7xl mx-auto flex items-center justify-between">
-          <div class="font-bold text-lg tracking-tight text-white">SWALI Tecnologia</div>
-          <ul class="flex items-center space-x-6 text-sm text-slate-300">
+          <div class="flex items-center gap-3">
+            <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SWALI Tecnologia">
+              <rect width="40" height="40" rx="9" fill="#29272E" stroke="#3D3A44" stroke-width="1"/>
+              <path d="M28 12H16C13.7909 12 12 13.7909 12 16V17C12 19.2091 13.7909 21 16 21H24C26.2091 21 28 22.7909 28 25V26C28 28.2091 26.2091 30 24 30H12" stroke="#FF6B35" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="28" cy="12" r="2.5" fill="#B7A5FF"/>
+              <circle cx="12" cy="30" r="2.5" fill="#B7A5FF"/>
+            </svg>
+            <div class="flex flex-col">
+              <span class="font-extrabold text-lg tracking-tight text-[#F7F3EB] leading-none">SWALI</span>
+              <span class="text-[9px] tracking-wider uppercase font-mono text-[#B7A5FF]">Tecnologia</span>
+            </div>
+          </div>
+          <ul class="flex items-center space-x-6 text-sm text-[#F7F3EB]/80">
             <li><a href="#servicos" class="hover:text-white">Serviços</a></li>
             <li><a href="#produtos" class="hover:text-white">Produtos</a></li>
             <li><a href="#sobre" class="hover:text-white">Sobre</a></li>
             <li><a href="#faq" class="hover:text-white">FAQ</a></li>
-            <li><a href="#contato" class="text-orange-400 font-semibold hover:text-orange-300">Solicitar Proposta</a></li>
+            <li><a href="#contato" class="text-[#FF6B35] font-semibold hover:underline">Solicitar Proposta</a></li>
           </ul>
         </nav>
       </header>

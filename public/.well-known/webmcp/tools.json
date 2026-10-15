@@ -1,0 +1,6 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "swali-webmcp-tools",
+  "version": "1.0.0",
+  "toolsUrl": "https://swalidesenvolvimento.vercel.app/webmcp/tools.json"
+}

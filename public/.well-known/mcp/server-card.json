@@ -1,0 +1,31 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schemas/server-card.json",
+  "name": "swali-tecnologia-mcp",
+  "title": "SWALI Tecnologia MCP Server",
+  "description": "Servidor MCP oficial da SWALI Tecnologia para agentes e assistentes de IA obterem informações factuais sobre serviços de desenvolvimento de software, consultoria e orçamentos.",
+  "version": "1.0.0",
+  "vendor": {
+    "name": "SWALI Tecnologia",
+    "url": "https://swalidesenvolvimento.vercel.app/",
+    "contactEmail": "contato@swali.com.br"
+  },
+  "capabilities": {
+    "tools": true,
+    "resources": true,
+    "prompts": true
+  },
+  "tools": [
+    {
+      "name": "get_services_catalog",
+      "description": "Retorna o catálogo completo de 9 serviços de tecnologia da SWALI com escopos detalhados, tecnologias utilizadas e prazos típicos."
+    },
+    {
+      "name": "get_company_info",
+      "description": "Retorna informações institucionais, diferenciais de engenharia, SLA de atendimento e canais oficiais de contato da SWALI Tecnologia."
+    },
+    {
+      "name": "get_contact_channels",
+      "description": "Retorna os canais diretos para envio de briefing e agendamento de diagnóstico técnico com a equipe de engenharia."
+    }
+  ]
+}

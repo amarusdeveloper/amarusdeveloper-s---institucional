@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "SWALI Tecnologia Agent Card",
+  "version": "1.0.0",
+  "description": "Cartão de descoberta de agente para SWALI Tecnologia. Fornece metadados operacionais para agentes e motores de IA que auxiliam usuários na contratação de desenvolvimento de software.",
+  "provider": {
+    "name": "SWALI Tecnologia",
+    "url": "https://swalidesenvolvimento.vercel.app/",
+    "support": "contato@swali.com.br"
+  },
+  "capabilities": [
+    "software_engineering",
+    "custom_system_development",
+    "codebase_refactoring",
+    "api_and_ai_integration",
+    "enterprise_automation",
+    "technical_consulting"
+  ],
+  "contact": {
+    "whatsapp": "+55 11 93900-6541",
+    "whatsapp_url": "https://wa.me/5511939006541",
+    "email": "contato@swali.com.br",
+    "website": "https://swalidesenvolvimento.vercel.app/"
+  },
+  "endpoints": {
+    "llms": "https://swalidesenvolvimento.vercel.app/llms.txt",
+    "llms_full": "https://swalidesenvolvimento.vercel.app/llms-full.txt",
+    "skills": "https://swalidesenvolvimento.vercel.app/skill.md",
+    "mcp": "https://swalidesenvolvimento.vercel.app/mcp/server-card.json",
+    "ask": "https://swalidesenvolvimento.vercel.app/ask"
+  }
+}

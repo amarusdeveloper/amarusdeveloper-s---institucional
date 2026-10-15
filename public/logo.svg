@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" fill="none">
+  <!-- Symbol -->
+  <rect x="2" y="6" width="48" height="48" rx="12" fill="#211A2C" stroke="#3D3A44" stroke-width="1.5"/>
+  <path d="M34 20H20C17.2386 20 15 22.2386 15 25V25.5C15 28.2614 17.2386 30.5 20 30.5H30C32.7614 30.5 35 32.7386 35 35.5V36C35 38.7614 32.7614 41 30 41H15" stroke="#FF6B35" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="34" cy="20" r="2.8" fill="#B7A5FF"/>
+  <circle cx="15" cy="41" r="2.8" fill="#B7A5FF"/>
+  
+  <!-- Wordmark -->
+  <text x="64" y="34" fill="#F7F3EB" font-family="Plus Jakarta Sans, sans-serif" font-size="24" font-weight="800" letter-spacing="-0.03em">SWALI</text>
+  <text x="65" y="47" fill="#B7A5FF" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" letter-spacing="0.16em">TECNOLOGIA</text>
+</svg>

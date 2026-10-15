@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "swali-agent-skills-index",
+  "version": "1.0.0",
+  "description": "Índice de competências e habilidades para agentes de IA interagirem com a SWALI Tecnologia.",
+  "skills": [
+    {
+      "id": "consultar-servicos",
+      "name": "Catálogo de Serviços de Engenharia",
+      "description": "Consulta de serviços de sites, sistemas sob medida, refatoração de código legado e integrações de IA.",
+      "file": "/skill.md",
+      "url": "https://swalidesenvolvimento.vercel.app/skill.md"
+    },
+    {
+      "id": "consultar-precos-prazos",
+      "name": "Prazos, Diagnóstico e SLAs",
+      "description": "Informações sobre prazos de entrega, propostas em 24h e diagnósticos técnicos.",
+      "url": "https://swalidesenvolvimento.vercel.app/llms.txt"
+    },
+    {
+      "id": "canais-de-contato",
+      "name": "Canais Diretos de Engenharia",
+      "description": "WhatsApp comercial (+55 11 93900-6541) e formulário de orçamento.",
+      "url": "https://swalidesenvolvimento.vercel.app/#contato"
+    }
+  ]
+}

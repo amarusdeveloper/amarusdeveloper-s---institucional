@@ -32,7 +32,20 @@ Allow: /
 User-agent: Cohere-ai
 Allow: /
 
-# Sitemaps e Referências para LLMs e Agentes
+User-agent: Bytespider
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+# Descoberta de Sitemaps, LLMs, MCP e Agentes
 Sitemap: https://swalidesenvolvimento.vercel.app/sitemap.xml
 LLM-Reference: https://swalidesenvolvimento.vercel.app/llms.txt
 LLM-Full: https://swalidesenvolvimento.vercel.app/llms-full.txt
+Agent-Card: https://swalidesenvolvimento.vercel.app/agent-card.json
+Agents-Spec: https://swalidesenvolvimento.vercel.app/agents.json
+MCP-Server: https://swalidesenvolvimento.vercel.app/mcp/server-card.json
+WebMCP-Tools: https://swalidesenvolvimento.vercel.app/webmcp/tools.json
+Agent-Skills: https://swalidesenvolvimento.vercel.app/agent-skills/index.json
+Skill-Doc: https://swalidesenvolvimento.vercel.app/skill.md
+Ask-Endpoint: https://swalidesenvolvimento.vercel.app/ask

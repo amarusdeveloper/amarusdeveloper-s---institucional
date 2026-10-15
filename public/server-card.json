@@ -1,0 +1,12 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schemas/server-card.json",
+  "name": "swali-tecnologia-mcp",
+  "title": "SWALI Tecnologia MCP Server",
+  "description": "Servidor MCP oficial da SWALI Tecnologia para descoberta de serviços de desenvolvimento de software e IA.",
+  "version": "1.0.0",
+  "vendor": {
+    "name": "SWALI Tecnologia",
+    "url": "https://swalidesenvolvimento.vercel.app/",
+    "contactEmail": "contato@swali.com.br"
+  }
+}

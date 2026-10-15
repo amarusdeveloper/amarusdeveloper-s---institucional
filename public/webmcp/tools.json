@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "swali-webmcp-tools",
+  "version": "1.0.0",
+  "description": "Especificação de ferramentas WebMCP para agentes web interagirem com a SWALI Tecnologia.",
+  "tools": [
+    {
+      "name": "consultar_servicos",
+      "description": "Retorna os serviços disponíveis: desenvolvimento de sites, desenvolvimento de sistemas sob medida, refatoração de código legado, automação de processos, integração de APIs e IA.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "tipo": { "type": "string", "description": "Categoria do serviço." }
+        }
+      }
+    },
+    {
+      "name": "solicitar_orcamento",
+      "description": "Envia um briefing para análise técnica inicial da SWALI Tecnologia com resposta em até 1 dia útil.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "nome": { "type": "string" },
+          "contato": { "type": "string" },
+          "descricao_projeto": { "type": "string" }
+        },
+        "required": ["nome", "contato", "descricao_projeto"]
+      }
+    },
+    {
+      "name": "obter_contato_whatsapp",
+      "description": "Retorna o link direto e número de WhatsApp comercial da engenharia (+55 11 93900-6541).",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ]
+}

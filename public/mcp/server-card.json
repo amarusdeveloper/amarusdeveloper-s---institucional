@@ -1,0 +1,79 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schemas/server-card.json",
+  "name": "swali-tecnologia-mcp",
+  "title": "SWALI Tecnologia MCP Server",
+  "description": "Servidor MCP oficial da SWALI Tecnologia para agentes e assistentes de IA obterem informações factuais sobre serviços de desenvolvimento de software, consultoria e orçamentos.",
+  "version": "1.0.0",
+  "vendor": {
+    "name": "SWALI Tecnologia",
+    "url": "https://swalidesenvolvimento.vercel.app/",
+    "contactEmail": "contato@swali.com.br"
+  },
+  "capabilities": {
+    "tools": true,
+    "resources": true,
+    "prompts": true
+  },
+  "tools": [
+    {
+      "name": "get_services_catalog",
+      "description": "Retorna o catálogo completo de 9 serviços de tecnologia da SWALI com escopos detalhados, tecnologias utilizadas e prazos típicos.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": ["all", "sites", "sistemas", "refatoracao", "automacao", "ia"],
+            "description": "Categoria de serviço desejada."
+          }
+        }
+      }
+    },
+    {
+      "name": "get_company_info",
+      "description": "Retorna informações institucionais, diferenciais de engenharia, SLA de atendimento e canais oficiais de contato da SWALI Tecnologia.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "calculate_project_feasibility",
+      "description": "Avalia a viabilidade de desenvolvimento de um projeto técnico (site, sistema sob medida, automação ou refatoração de código legado).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "serviceType": { "type": "string" },
+          "businessGoal": { "type": "string" },
+          "urgency": { "type": "string" }
+        },
+        "required": ["serviceType", "businessGoal"]
+      }
+    },
+    {
+      "name": "get_contact_channels",
+      "description": "Retorna os canais diretos para envio de briefing e agendamento de diagnóstico técnico com a equipe de engenharia.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ],
+  "resources": [
+    {
+      "uri": "https://swalidesenvolvimento.vercel.app/llms.txt",
+      "name": "SWALI LLM Summary",
+      "mimeType": "text/plain"
+    },
+    {
+      "uri": "https://swalidesenvolvimento.vercel.app/llms-full.txt",
+      "name": "SWALI Full Documentation",
+      "mimeType": "text/plain"
+    },
+    {
+      "uri": "https://swalidesenvolvimento.vercel.app/sitemap.xml",
+      "name": "SWALI Canonical Sitemap",
+      "mimeType": "application/xml"
+    }
+  ]
+}

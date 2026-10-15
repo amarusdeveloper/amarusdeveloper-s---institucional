@@ -73,7 +73,7 @@ export const SegmentSolutions: React.FC = () => {
                 </p>
               </div>
 
-              {/* How Amaru Architects the Solution */}
+              {/* How SWALI Architects the Solution */}
               <div className="space-y-2">
                 <div className="text-xs uppercase tracking-wider font-semibold text-blue-400">
                   Arquitetura de solução proposta:
