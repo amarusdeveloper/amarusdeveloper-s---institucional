@@ -65,10 +65,11 @@ export default function App() {
               }}
             />
 
-            <ProblemSection />
+            <ProblemSection onSelectService={(serviceId) => handleOpenContact(serviceId)} />
 
             <ServicesBento
-              onViewServicesDetail={() => handleNavigate('services')}
+              onViewAllServices={() => handleNavigate('services')}
+              onSelectService={(serviceId) => handleOpenContact(serviceId)}
               onOpenContactWithService={(serviceId) => handleOpenContact(serviceId)}
             />
 

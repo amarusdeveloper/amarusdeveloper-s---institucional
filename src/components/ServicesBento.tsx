@@ -1,253 +1,136 @@
 import React from 'react';
-import { COMPANY_CONFIG, buildWhatsAppLink } from '../config/company';
+import { SWALI_CONFIG, buildSwaliWhatsAppLink } from '../config/company';
 
 interface ServicesBentoProps {
-  onViewServicesDetail: () => void;
+  onViewAllServices: () => void;
+  onSelectService: (serviceId: string) => void;
   onOpenContactWithService: (serviceId: string) => void;
 }
 
 export const ServicesBento: React.FC<ServicesBentoProps> = ({
-  onViewServicesDetail,
-  onOpenContactWithService
+  onViewAllServices,
+  onSelectService,
+  onOpenContactWithService,
 }) => {
-  const [siteService, systemService, aiService, opsService] = COMPANY_CONFIG.services;
+  // Select marquee services for the homepage grid
+  const marqueeServices = SWALI_CONFIG.services.slice(0, 6);
 
   return (
-    <section id="servicos" className="py-20 bg-slate-950 text-slate-100 border-b border-slate-900">
+    <section id="servicos" className="py-20 bg-[#211A2C] text-[#F7F3EB] border-b border-[#3D3A44]/60">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Header with Title and Link to Full Detail Page */}
+        {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <div className="max-w-3xl">
-            <div className="text-xs uppercase tracking-widest font-bold text-blue-400 mb-2">
-              Frentes de Atuação
+            <div className="text-xs uppercase tracking-widest font-mono font-bold text-[#FF6B35] mb-2">
+              Serviços de Tecnologia
             </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
-              O que a Amaru desenvolve para sua empresa
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#F7F3EB] tracking-tight">
+              Engenharia, construção e evolução para o seu software
             </h2>
-            <p className="mt-3 text-slate-400 text-base leading-relaxed">
-              Combinamos desenvolvimento técnico e inteligência de negócios em quatro frentes principais, com foco na entrega de sistemas úteis e sustentáveis.
+            <p className="mt-3 text-[#F7F3EB]/70 text-base leading-relaxed">
+              Atuamos desde a primeira linha de código de um novo projeto até o resgate e modernização de bases legadas já em produção.
             </p>
           </div>
 
           <button
-            onClick={onViewServicesDetail}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-blue-400 hover:text-blue-300 self-start md:self-end pb-1 border-b border-blue-500/40 hover:border-blue-400 transition-colors whitespace-nowrap shrink-0"
+            onClick={onViewAllServices}
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#FF6B35] hover:text-[#e85a26] pb-1 border-b border-[#FF6B35]/40 hover:border-[#FF6B35] transition-colors whitespace-nowrap self-start md:self-end"
           >
-            <span>Ver escopos detalhados dos serviços</span>
+            <span>Ver catálogo completo com os 9 serviços</span>
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
           </button>
         </div>
 
-        {/* Asymmetric Bento Grid: Varied Spans & Typographic Structure */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          
-          {/* Service 1: Sites e Presença Digital (Col Span 7) */}
-          <div className="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-lg p-7 sm:p-8 flex flex-col justify-between hover:border-slate-700 transition-colors">
-            <div>
-              <div className="flex items-center justify-between text-xs text-slate-400 pb-3 mb-4 border-b border-slate-800">
-                <span className="font-mono text-blue-400 font-bold">01. PRESENÇA DIGITAL</span>
-                <span className="text-slate-400 font-mono">Entrega: {siteService.typicalTimeline}</span>
-              </div>
-
-              <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">
-                {siteService.title}
-              </h3>
-              <p className="text-sm text-blue-300/90 font-medium mb-4">
-                {siteService.tagline}
-              </p>
-              <p className="text-sm text-slate-300 leading-relaxed mb-6">
-                {siteService.description}
-              </p>
-
-              <div className="space-y-2 mb-6">
-                <div className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
-                  Entregáveis típicos deste escopo:
+        {/* 6-Card Asymmetric Bento Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {marqueeServices.map((svc, index) => (
+            <div
+              key={svc.id}
+              className="bg-[#29272E] border border-[#3D3A44] rounded-xl p-6 sm:p-7 flex flex-col justify-between hover:border-[#FF6B35]/50 transition-colors shadow-md group"
+            >
+              <div>
+                {/* Card Header */}
+                <div className="flex items-center justify-between text-xs pb-3 mb-4 border-b border-[#3D3A44] text-[#F7F3EB]/60">
+                  <span className="font-mono text-[#B7A5FF] font-bold">
+                    0{index + 1}. {svc.category.toUpperCase()}
+                  </span>
+                  <span className="text-[11px] text-[#F7F3EB]/50">SWALI Tech</span>
                 </div>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-400">
-                  {siteService.deliverables.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <span className="text-blue-400 mt-0.5">·</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+
+                <h3 className="text-lg sm:text-xl font-bold text-[#F7F3EB] mb-2 group-hover:text-[#FF6B35] transition-colors">
+                  {svc.title}
+                </h3>
+
+                <p className="text-xs text-[#B7A5FF] font-medium mb-3">
+                  {svc.headline}
+                </p>
+
+                <p className="text-xs text-[#F7F3EB]/80 leading-relaxed mb-5">
+                  {svc.shortDescription}
+                </p>
+
+                {/* Key Deliverables preview */}
+                <div className="space-y-1.5 mb-6">
+                  <div className="text-[11px] font-semibold text-[#F7F3EB]/60 uppercase tracking-wider font-mono">
+                    Entregáveis típicos:
+                  </div>
+                  <ul className="space-y-1 text-xs text-[#F7F3EB]/70">
+                    {svc.deliverables.slice(0, 3).map((d, dIdx) => (
+                      <li key={dIdx} className="flex items-start gap-1.5">
+                        <span className="text-[#FF6B35] font-bold">›</span>
+                        <span className="line-clamp-1">{d}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              {/* Card Footer Actions */}
+              <div className="pt-4 border-t border-[#3D3A44] flex flex-wrap items-center justify-between gap-3 text-xs">
+                <button
+                  onClick={() => onSelectService(svc.id)}
+                  className="font-semibold text-[#F7F3EB] hover:text-[#FF6B35] transition-colors"
+                >
+                  Conhecer escopo →
+                </button>
+                <button
+                  onClick={() => onOpenContactWithService(svc.id)}
+                  className="px-3.5 py-1.5 font-semibold text-white bg-[#FF6B35] hover:bg-[#e85a26] rounded transition-colors whitespace-nowrap"
+                >
+                  Solicitar Proposta
+                </button>
               </div>
             </div>
+          ))}
+        </div>
 
-            <div className="pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-4">
-              <button
-                onClick={() => onOpenContactWithService(siteService.id)}
-                className="text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 px-4 py-2 rounded transition-colors whitespace-nowrap"
-              >
-                Solicitar Proposta para Sites
-              </button>
-              <a
-                href={buildWhatsAppLink(siteService.whatsappMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs text-slate-400 hover:text-white transition-colors"
-              >
-                Tirar dúvidas no WhatsApp →
-              </a>
-            </div>
+        {/* Highlight Banner: Refatoração & Legados */}
+        <div className="mt-12 bg-gradient-to-r from-[#29272E] via-[#211A2C] to-[#29272E] border border-[#B7A5FF]/30 rounded-xl p-7 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="space-y-1.5 text-center md:text-left">
+            <span className="text-xs font-mono font-bold text-[#B7A5FF] uppercase tracking-wider">
+              Especialidade SWALI
+            </span>
+            <h4 className="text-lg font-bold text-[#F7F3EB]">
+              Precisa evoluir um sistema que já existe sem parar sua empresa?
+            </h4>
+            <p className="text-xs text-[#F7F3EB]/70 max-w-xl">
+              Nossa equipe atua em refatoração de código, modernização de arquitetura e resolução de gargalos de desempenho em sistemas em produção.
+            </p>
           </div>
 
-          {/* Service 2: Sistemas Sob Medida (Col Span 5) */}
-          <div className="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-lg p-7 sm:p-8 flex flex-col justify-between hover:border-slate-700 transition-colors">
-            <div>
-              <div className="flex items-center justify-between text-xs text-slate-400 pb-3 mb-4 border-b border-slate-800">
-                <span className="font-mono text-blue-400 font-bold">02. ENGENHARIA SOB MEDIDA</span>
-                <span className="text-slate-400 font-mono">{systemService.typicalTimeline}</span>
-              </div>
-
-              <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">
-                {systemService.title}
-              </h3>
-              <p className="text-sm text-blue-300/90 font-medium mb-4">
-                {systemService.tagline}
-              </p>
-              <p className="text-sm text-slate-300 leading-relaxed mb-6">
-                {systemService.description}
-              </p>
-
-              <div className="space-y-2 mb-6">
-                <div className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
-                  Recursos desenvolvidos:
-                </div>
-                <ul className="space-y-1.5 text-xs text-slate-400">
-                  {systemService.deliverables.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <span className="text-blue-400 mt-0.5">·</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            <div className="pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-4">
-              <button
-                onClick={() => onOpenContactWithService(systemService.id)}
-                className="text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 px-4 py-2 rounded transition-colors whitespace-nowrap"
-              >
-                Especificar Sistema Web
-              </button>
-              <a
-                href={buildWhatsAppLink(systemService.whatsappMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs text-slate-400 hover:text-white transition-colors"
-              >
-                Falar com Desenvolvedor →
-              </a>
-            </div>
+          <div className="flex items-center gap-3 shrink-0">
+            <a
+              href={buildSwaliWhatsAppLink('Olá! Temos um sistema em produção que precisa de refatoração ou modernização técnica e gostaríamos de avaliar com a SWALI.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-5 py-2.5 text-xs font-semibold text-white bg-[#FF6B35] hover:bg-[#e85a26] rounded transition-colors whitespace-nowrap shadow-md shadow-[#FF6B35]/20"
+            >
+              Avaliar meu sistema no WhatsApp
+            </a>
           </div>
-
-          {/* Service 3: Inteligência Artificial e Automação (Col Span 5) */}
-          <div className="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-lg p-7 sm:p-8 flex flex-col justify-between hover:border-slate-700 transition-colors">
-            <div>
-              <div className="flex items-center justify-between text-xs text-slate-400 pb-3 mb-4 border-b border-slate-800">
-                <span className="font-mono text-blue-400 font-bold">03. IA & INTEGRAÇÕES</span>
-                <span className="text-slate-400 font-mono">{aiService.typicalTimeline}</span>
-              </div>
-
-              <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">
-                {aiService.title}
-              </h3>
-              <p className="text-sm text-blue-300/90 font-medium mb-4">
-                {aiService.tagline}
-              </p>
-              <p className="text-sm text-slate-300 leading-relaxed mb-6">
-                {aiService.description}
-              </p>
-
-              <div className="space-y-2 mb-6">
-                <div className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
-                  Aplicações comuns:
-                </div>
-                <ul className="space-y-1.5 text-xs text-slate-400">
-                  {aiService.deliverables.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <span className="text-blue-400 mt-0.5">·</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            <div className="pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-4">
-              <button
-                onClick={() => onOpenContactWithService(aiService.id)}
-                className="text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 px-4 py-2 rounded transition-colors whitespace-nowrap"
-              >
-                Proposta para Automação / IA
-              </button>
-              <a
-                href={buildWhatsAppLink(aiService.whatsappMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs text-slate-400 hover:text-white transition-colors"
-              >
-                Conversar no WhatsApp →
-              </a>
-            </div>
-          </div>
-
-          {/* Service 4: Atendimento e Organização Operacional (Col Span 7) */}
-          <div className="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-lg p-7 sm:p-8 flex flex-col justify-between hover:border-slate-700 transition-colors">
-            <div>
-              <div className="flex items-center justify-between text-xs text-slate-400 pb-3 mb-4 border-b border-slate-800">
-                <span className="font-mono text-blue-400 font-bold">04. FLUXO OPERACIONAL</span>
-                <span className="text-slate-400 font-mono">Entrega: {opsService.typicalTimeline}</span>
-              </div>
-
-              <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">
-                {opsService.title}
-              </h3>
-              <p className="text-sm text-blue-300/90 font-medium mb-4">
-                {opsService.tagline}
-              </p>
-              <p className="text-sm text-slate-300 leading-relaxed mb-6">
-                {opsService.description}
-              </p>
-
-              <div className="space-y-2 mb-6">
-                <div className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
-                  Módulos operacionais:
-                </div>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-400">
-                  {opsService.deliverables.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <span className="text-blue-400 mt-0.5">·</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            <div className="pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-4">
-              <button
-                onClick={() => onOpenContactWithService(opsService.id)}
-                className="text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 px-4 py-2 rounded transition-colors whitespace-nowrap"
-              >
-                Solicitar Solução de Atendimento
-              </button>
-              <a
-                href={buildWhatsAppLink(opsService.whatsappMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs text-slate-400 hover:text-white transition-colors"
-              >
-                Tirar dúvidas no WhatsApp →
-              </a>
-            </div>
-          </div>
-
         </div>
 
       </div>

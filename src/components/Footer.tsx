@@ -1,163 +1,178 @@
 import React from 'react';
-import { COMPANY_CONFIG, buildWhatsAppLink } from '../config/company';
+import { SWALI_CONFIG, buildSwaliWhatsAppLink } from '../config/company';
 import { ActiveView } from './Header';
+import { SwaliLogo } from './SwaliLogo';
 
 interface FooterProps {
   onNavigate: (view: ActiveView, sectionHash?: string) => void;
+  onSelectService?: (serviceId: string) => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
+export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectService }) => {
   return (
-    <footer className="bg-slate-950 text-slate-400 border-t border-slate-900 py-16 text-xs">
+    <footer className="bg-[#211A2C] text-[#F7F3EB]/70 border-t border-[#3D3A44]/60 py-16 text-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-900">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-[#3D3A44]/60">
           
-          {/* Brand Col (Span 2) */}
+          {/* Brand Column (Col Span 2) */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded bg-slate-900 border border-slate-700 flex items-center justify-center font-bold text-blue-500">
-                A
-              </div>
-              <span className="text-lg font-bold text-white tracking-tight">
-                {COMPANY_CONFIG.brandName}
-              </span>
-            </div>
+            <SwaliLogo size="md" />
 
-            <p className="text-slate-400 leading-relaxed max-w-sm">
-              {COMPANY_CONFIG.tagline}
+            <p className="text-[#F7F3EB]/80 leading-relaxed max-w-sm mt-3">
+              {SWALI_CONFIG.institutionalDescription}
             </p>
 
-            <div className="pt-2 text-slate-400 space-y-1">
-              <div>{COMPANY_CONFIG.contacts.location}</div>
-              <div>Horário: {COMPANY_CONFIG.contacts.businessHours}</div>
+            <div className="pt-2 text-[#F7F3EB]/60 space-y-1 font-mono text-[11px]">
+              <div>{SWALI_CONFIG.contacts.location}</div>
+              <div>Horário: {SWALI_CONFIG.contacts.businessHours}</div>
+              <div className="text-[#B7A5FF]">{SWALI_CONFIG.contacts.responseSLA}</div>
             </div>
           </div>
 
-          {/* Nav Col 1: Soluções */}
+          {/* Col 1: Principais Serviços */}
           <div className="space-y-3">
-            <div className="font-bold text-white uppercase tracking-wider text-[11px]">
-              Soluções & Serviços
+            <div className="font-bold font-mono text-[#F7F3EB] uppercase tracking-wider text-[11px]">
+              Serviços de Tecnologia
             </div>
             <ul className="space-y-2">
               <li>
                 <button 
-                  onClick={() => onNavigate('services')}
-                  className="hover:text-white transition-colors text-left"
+                  onClick={() => {
+                    onNavigate('service-detail');
+                    onSelectService?.('desenvolvimento-sites');
+                  }}
+                  className="hover:text-[#FF6B35] transition-colors text-left"
                 >
-                  Sites e Presença Digital
+                  Desenvolvimento de Sites
                 </button>
               </li>
               <li>
                 <button 
-                  onClick={() => onNavigate('services')}
-                  className="hover:text-white transition-colors text-left"
+                  onClick={() => {
+                    onNavigate('service-detail');
+                    onSelectService?.('sistemas-personalizados');
+                  }}
+                  className="hover:text-[#FF6B35] transition-colors text-left"
                 >
-                  Sistemas Sob Medida
+                  Sistemas Personalizados
                 </button>
               </li>
               <li>
                 <button 
-                  onClick={() => onNavigate('services')}
-                  className="hover:text-white transition-colors text-left"
+                  onClick={() => {
+                    onNavigate('service-detail');
+                    onSelectService?.('refatoracao-codigo');
+                  }}
+                  className="hover:text-[#FF6B35] transition-colors text-left"
                 >
-                  Inteligência Artificial & Automação
+                  Refatoração de Código
                 </button>
               </li>
               <li>
                 <button 
-                  onClick={() => onNavigate('services')}
-                  className="hover:text-white transition-colors text-left"
+                  onClick={() => {
+                    onNavigate('service-detail');
+                    onSelectService?.('auditoria-revisao-sites');
+                  }}
+                  className="hover:text-[#FF6B35] transition-colors text-left"
                 >
-                  Atendimento & Filas
+                  Auditoria Técnica de Sites
+                </button>
+              </li>
+              <li>
+                <button 
+                  onClick={() => onNavigate('legacy-modernization')}
+                  className="hover:text-[#FF6B35] transition-colors text-left text-[#B7A5FF]"
+                >
+                  Modernização de Legados →
                 </button>
               </li>
             </ul>
           </div>
 
-          {/* Nav Col 2: Segmentos e Produtos */}
+          {/* Col 2: Empresa & Produtos */}
           <div className="space-y-3">
-            <div className="font-bold text-white uppercase tracking-wider text-[11px]">
-              Setores & Produtos
+            <div className="font-bold font-mono text-[#F7F3EB] uppercase tracking-wider text-[11px]">
+              Empresa & Produtos
             </div>
             <ul className="space-y-2">
               <li>
                 <button 
-                  onClick={() => onNavigate('home', '#segmentos')}
-                  className="hover:text-white transition-colors text-left"
+                  onClick={() => onNavigate('about')}
+                  className="hover:text-[#FF6B35] transition-colors text-left"
                 >
-                  Clínicas & Consultórios
-                </button>
-              </li>
-              <li>
-                <button 
-                  onClick={() => onNavigate('home', '#segmentos')}
-                  className="hover:text-white transition-colors text-left"
-                >
-                  Barbearias & Salões
-                </button>
-              </li>
-              <li>
-                <button 
-                  onClick={() => onNavigate('home', '#segmentos')}
-                  className="hover:text-white transition-colors text-left"
-                >
-                  Comércio & Prestadores
+                  Sobre a SWALI
                 </button>
               </li>
               <li>
                 <button 
                   onClick={() => onNavigate('home', '#produtos-proprios')}
-                  className="hover:text-white transition-colors text-left"
+                  className="hover:text-[#FF6B35] transition-colors text-left"
                 >
-                  Plataformas SaaS Próprias
+                  Produtos SaaS Próprios
+                </button>
+              </li>
+              <li>
+                <button 
+                  onClick={() => onNavigate('home', '#faq')}
+                  className="hover:text-[#FF6B35] transition-colors text-left"
+                >
+                  Perguntas Frequentes (FAQ)
+                </button>
+              </li>
+              <li>
+                <button 
+                  onClick={() => onNavigate('privacy')}
+                  className="hover:text-[#FF6B35] transition-colors text-left text-[#F7F3EB]/60"
+                >
+                  Política de Privacidade
+                </button>
+              </li>
+              <li>
+                <button 
+                  onClick={() => onNavigate('terms')}
+                  className="hover:text-[#FF6B35] transition-colors text-left text-[#F7F3EB]/60"
+                >
+                  Termos de Uso
                 </button>
               </li>
             </ul>
           </div>
 
-          {/* Nav Col 3: Contatos Diretos */}
+          {/* Col 3: Contatos Diretos */}
           <div className="space-y-3">
-            <div className="font-bold text-white uppercase tracking-wider text-[11px]">
-              Canais Comerciais
+            <div className="font-bold font-mono text-[#F7F3EB] uppercase tracking-wider text-[11px]">
+              Canais Diretos
             </div>
             <ul className="space-y-2">
               <li>
                 <a
-                  href={buildWhatsAppLink()}
+                  href={buildSwaliWhatsAppLink()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white transition-colors flex items-center gap-1.5"
+                  className="hover:text-[#FF6B35] transition-colors flex items-center gap-1.5"
                 >
-                  <span className="text-blue-400">›</span>
-                  <span>WhatsApp: {COMPANY_CONFIG.contacts.whatsappFormatted}</span>
+                  <span className="text-[#FF6B35]">›</span>
+                  <span>WhatsApp: {SWALI_CONFIG.contacts.whatsappFormatted}</span>
                 </a>
               </li>
               <li>
                 <a
-                  href={`mailto:${COMPANY_CONFIG.contacts.primaryEmail}`}
-                  className="hover:text-white transition-colors flex items-center gap-1.5"
+                  href={`mailto:${SWALI_CONFIG.contacts.primaryEmail}`}
+                  className="hover:text-[#FF6B35] transition-colors flex items-center gap-1.5"
                 >
-                  <span className="text-blue-400">›</span>
-                  <span>{COMPANY_CONFIG.contacts.primaryEmail}</span>
+                  <span className="text-[#B7A5FF]">›</span>
+                  <span>{SWALI_CONFIG.contacts.primaryEmail}</span>
                 </a>
               </li>
               <li>
                 <button 
                   onClick={() => onNavigate('contact')}
-                  className="hover:text-white transition-colors text-left flex items-center gap-1.5"
+                  className="hover:text-[#FF6B35] transition-colors text-left flex items-center gap-1.5"
                 >
-                  <span className="text-blue-400">›</span>
-                  <span>Formulário de Especificação</span>
-                </button>
-              </li>
-              <li>
-                <button 
-                  onClick={() => onNavigate('about')}
-                  className="hover:text-white transition-colors text-left flex items-center gap-1.5"
-                >
-                  <span className="text-blue-400">›</span>
-                  <span>Sobre a Amaru</span>
+                  <span className="text-[#FF6B35]">›</span>
+                  <span>Formulário de Proposta</span>
                 </button>
               </li>
             </ul>
@@ -166,12 +181,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         </div>
 
         {/* Bottom Bar: Copyright & Compliance */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-400">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[#F7F3EB]/50 font-mono text-[11px]">
           <div>
-            © {new Date().getFullYear()} {COMPANY_CONFIG.legalName}. Todos os direitos reservados.
+            © {new Date().getFullYear()} SWALI Tecnologia. Todos os direitos reservados.
           </div>
-          <div className="flex items-center gap-6">
-            <span>Privacidade & Dados respeitados</span>
+          <div className="flex items-center gap-4">
+            <span>Privacidade & LGPD respeitadas</span>
             <span>·</span>
             <span>Atendimento comercial em todo o território nacional</span>
           </div>

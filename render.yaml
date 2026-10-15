@@ -11,7 +11,7 @@ services:
       - key: PYTHON_VERSION
         value: 3.11.9
       - key: FRONTEND_ORIGINS
-        value: https://amarutecnologia.vercel.app,http://localhost:3000
+        value: "*"
       - key: RESEND_API_KEY
         sync: false
       - key: LEADS_EMAIL

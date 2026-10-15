@@ -137,18 +137,20 @@ def send_lead_email(submission: ContactSubmission) -> None:
 
 app = FastAPI(title="Amaru Tecnologia - Orçamentos", version="1.0.0")
 
-frontend_origins = [
+configured_origins = [
     origin.strip()
     for origin in os.getenv("FRONTEND_ORIGINS", DEFAULT_FRONTEND_ORIGINS).split(",")
     if origin.strip()
 ]
 
+# Suporte amplo a origens do Vercel e produção
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=frontend_origins,
+    allow_origins=["*"] if "*" in configured_origins else configured_origins,
+    allow_origin_regex=r"^https://.*\.vercel\.app$" if "*" not in configured_origins else None,
     allow_credentials=False,
-    allow_methods=["GET", "POST"],
-    allow_headers=["Content-Type"],
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["*"],
 )
 
 

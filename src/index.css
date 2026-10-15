@@ -5,13 +5,23 @@
     --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
+    
+    /* SWALI Brand Design Tokens */
+    --color-plum: #211A2C;
+    --color-graphite: #29272E;
+    --color-ivory: #F7F3EB;
+    --color-orange: #FF6B35;
+    --color-lavender: #B7A5FF;
+    --color-white: #FFFFFF;
   }
 
   body {
     font-family: var(--font-body);
-    color: #0f172a;
-    background-color: #fafafa;
+    color: var(--color-ivory);
+    background-color: var(--color-plum);
     overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -21,13 +31,27 @@
   }
 }
 
-/* Tabular numerals for data and prices */
+/* Tabular numerals for data and metrics */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Smooth focus rings */
-button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
-  outline: 2px solid #2563eb;
+/* Accessible focus ring with brand orange */
+button:focus-visible, 
+a:focus-visible, 
+input:focus-visible, 
+textarea:focus-visible, 
+select:focus-visible {
+  outline: 2px solid #FF6B35;
   outline-offset: 2px;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
