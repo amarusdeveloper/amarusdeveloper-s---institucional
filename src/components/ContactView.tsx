@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { SWALI_CONFIG, buildSwaliWhatsAppLink } from '../config/company';
 
 interface ContactViewProps {
@@ -9,7 +9,7 @@ interface ContactViewProps {
 export const ContactView: React.FC<ContactViewProps> = ({ initialServiceId, onBackToHome }) => {
   const [name, setName] = useState('');
   const [company, setCompany] = useState('');
-  const [contactInfo, setContactInfo] = useState(''); // Email or WhatsApp
+  const [contactInfo, setContactInfo] = useState('');
   const [serviceType, setServiceType] = useState(initialServiceId || 'sistemas-personalizados');
   const [technology, setTechnology] = useState('');
   const [systemUrl, setSystemUrl] = useState('');
@@ -22,6 +22,12 @@ export const ContactView: React.FC<ContactViewProps> = ({ initialServiceId, onBa
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [apiStatus, setApiStatus] = useState<'success' | 'server_unconfigured' | 'error' | null>(null);
   const [submittedData, setSubmittedData] = useState<any>(null);
+
+  useEffect(() => {
+    if (initialServiceId) {
+      setServiceType(initialServiceId);
+    }
+  }, [initialServiceId]);
 
   const validate = () => {
     const newErrors: Record<string, string> = {};
@@ -40,7 +46,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ initialServiceId, onBa
     if (!description.trim()) {
       newErrors.description = 'Descreva resumidamente o que sua empresa precisa.';
     } else if (description.trim().length < 15) {
-      newErrors.description = 'Por favor, forneça mais detalhes sobre o projeto ou problema (mínimo 15 caracteres).';
+      newErrors.description = 'Forneça mais detalhes sobre o projeto ou problema (mínimo 15 caracteres).';
     }
 
     if (!consent) {
@@ -56,7 +62,6 @@ export const ContactView: React.FC<ContactViewProps> = ({ initialServiceId, onBa
     return found ? found.title : id;
   };
 
-  // Map service ID to valid backend enum literal
   const mapSolutionTypeForBackend = (id: string): string => {
     switch (id) {
       case 'desenvolvimento-sites':
@@ -106,13 +111,14 @@ export const ContactView: React.FC<ContactViewProps> = ({ initialServiceId, onBa
       ''
     ).replace(/\/+$/, '');
 
-    // Lista de endpoints candidatos mantendo as variáveis do usuário e fallback ativo garantido
     const primaryCandidate = userConfiguredUrl || 'https://api-orcamentos01-10-26.onrender.com';
-    const candidateUrls = Array.from(new Set([
-      `${primaryCandidate}/api/contact`,
-      'https://api-orcamentos01-10-26.onrender.com/api/contact',
-      'https://amaru-leads-api-junior-2026-f84c9e.onrender.com/api/contact'
-    ]));
+    const candidateUrls = Array.from(
+      new Set([
+        `${primaryCandidate}/api/contact`,
+        'https://api-orcamentos01-10-26.onrender.com/api/contact',
+        'https://amaru-leads-api-junior-2026-f84c9e.onrender.com/api/contact',
+      ])
+    );
 
     try {
       let finalStatus: 'success' | 'server_unconfigured' | 'error' = 'error';
@@ -121,9 +127,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ initialServiceId, onBa
         try {
           const response = await fetch(targetUrl, {
             method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               name: payload.name,
               company: payload.company,
@@ -140,13 +144,11 @@ export const ContactView: React.FC<ContactViewProps> = ({ initialServiceId, onBa
             break;
           } else if (response.status === 503) {
             finalStatus = 'server_unconfigured';
-            // Se o servidor retornar 503 (sem credenciais), tenta o próximo endpoint candidato
             continue;
           } else {
             finalStatus = 'error';
           }
         } catch {
-          // Em caso de falha de conexão ou CORS na URL antiga, tenta a próxima
           continue;
         }
       }
@@ -174,121 +176,122 @@ ${submittedData.description}`;
   };
 
   return (
-    <div className="py-16 bg-[#211A2C] text-[#F7F3EB] min-h-screen">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Navigation Breadcrumb */}
+    <div className="py-16 bg-[#080D1B] text-[#F3F5F8] min-h-screen">
+      <div className="max-w-4xl mx-auto px-5 sm:px-8">
         <button
+          type="button"
           onClick={onBackToHome}
-          className="inline-flex items-center gap-2 text-xs font-semibold text-[#F7F3EB]/60 hover:text-[#F7F3EB] transition-colors mb-8 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#FF6B35] rounded"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-[#F3F5F8]/60 hover:text-[#F3F5F8] transition-colors mb-8 rounded cursor-pointer"
         >
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
           </svg>
           <span>Voltar para a página inicial</span>
         </button>
 
-        {/* Page Header */}
         <div className="mb-10">
-          <div className="text-xs uppercase tracking-widest font-mono font-bold text-[#FF6B35] mb-2">
+          <div className="text-xs font-medium tracking-wide text-[#FF7628] mb-2">
             Canal Direto de Atendimento
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#F7F3EB] tracking-tight">
+          <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#F3F5F8] tracking-tight">
             Conversar sobre seu projeto com a SWALI
           </h1>
-          <p className="mt-3 text-[#F7F3EB]/70 text-sm sm:text-base leading-relaxed">
-            Preencha os dados abaixo com as informações do seu projeto ou problema técnico. Nossa equipe de engenharia analisa os requisitos e retorna em até 1 dia útil.
+          <p className="mt-3 text-[#F3F5F8]/70 text-sm sm:text-base leading-relaxed">
+            Preencha os dados abaixo com as informações do seu projeto ou necessidade técnica. Nossa equipe de engenharia analisa os requisitos e retorna em até 1 dia útil.
           </p>
         </div>
 
-        {/* Direct Channels Quick Cards */}
+        {/* Direct Channels */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
           <a
             href={buildSwaliWhatsAppLink()}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-5 bg-[#29272E] border border-[#3D3A44] hover:border-[#FF6B35]/60 rounded-xl flex items-center justify-between group transition-colors shadow-md"
+            className="p-5 bg-[#111D36]/75 border border-[#F3F5F8]/10 hover:border-[#FF7628]/60 rounded-xl flex items-center justify-between group transition-colors"
           >
             <div className="space-y-1">
-              <span className="text-[11px] font-mono text-[#FF6B35] font-bold block">WHATSAPP COMERCIAL</span>
-              <span className="text-sm font-bold text-[#F7F3EB] group-hover:text-[#FF6B35] transition-colors">
+              <span className="text-[11px] font-mono text-[#FF7628] font-semibold block">
+                WhatsApp Comercial
+              </span>
+              <span className="text-sm font-bold text-[#F3F5F8] group-hover:text-[#FF7628] transition-colors">
                 {SWALI_CONFIG.contacts.whatsappFormatted}
               </span>
-              <span className="text-xs text-[#F7F3EB]/60 block">Atendimento rápido com desenvolvedores</span>
+              <span className="text-xs text-[#F3F5F8]/60 block">
+                Atendimento direto com a equipe técnica
+              </span>
             </div>
-            <div className="w-8 h-8 rounded bg-[#211A2C] flex items-center justify-center text-[#FF6B35]">
+            <div className="w-8 h-8 rounded-lg bg-[#080D1B] flex items-center justify-center text-[#FF7628]">
               →
             </div>
           </a>
 
           <a
             href={`mailto:${SWALI_CONFIG.contacts.primaryEmail}?subject=Contato%20via%20Site%20-%20SWALI`}
-            className="p-5 bg-[#29272E] border border-[#3D3A44] hover:border-[#B7A5FF]/60 rounded-xl flex items-center justify-between group transition-colors shadow-md"
+            className="p-5 bg-[#111D36]/75 border border-[#F3F5F8]/10 hover:border-[#245BFF]/60 rounded-xl flex items-center justify-between group transition-colors"
           >
             <div className="space-y-1">
-              <span className="text-[11px] font-mono text-[#B7A5FF] font-bold block">E-MAIL COMERCIAL</span>
-              <span className="text-sm font-bold text-[#F7F3EB] group-hover:text-[#B7A5FF] transition-colors">
+              <span className="text-[11px] font-mono text-[#8FB1FF] font-semibold block">
+                E-mail Comercial
+              </span>
+              <span className="text-sm font-bold text-[#F3F5F8] group-hover:text-[#8FB1FF] transition-colors">
                 {SWALI_CONFIG.contacts.primaryEmail}
               </span>
-              <span className="text-xs text-[#F7F3EB]/60 block">Envio formal de propostas e escopos</span>
+              <span className="text-xs text-[#F3F5F8]/60 block">
+                Envio formal de propostas e escopos
+              </span>
             </div>
-            <div className="w-8 h-8 rounded bg-[#211A2C] flex items-center justify-center text-[#B7A5FF]">
+            <div className="w-8 h-8 rounded-lg bg-[#080D1B] flex items-center justify-center text-[#8FB1FF]">
               →
             </div>
           </a>
         </div>
 
         {/* Form Container */}
-        <div className="bg-[#29272E] border border-[#3D3A44] rounded-2xl p-6 sm:p-10 shadow-2xl">
-          
+        <div className="glass-surface rounded-2xl p-6 sm:p-10">
           {isSubmitted ? (
-            /* Success Feedback State */
             <div className="text-center py-8 space-y-6">
-              <div className="w-14 h-14 rounded-full bg-[#FF6B35]/20 border border-[#FF6B35]/40 text-[#FF6B35] mx-auto flex items-center justify-center text-2xl font-bold">
+              <div className="w-14 h-14 rounded-full bg-[#FF7628]/20 border border-[#FF7628]/40 text-[#FF7628] mx-auto flex items-center justify-center text-2xl font-bold">
                 ✓
               </div>
 
               <div className="space-y-2">
-                <h3 className="text-2xl font-bold text-[#F7F3EB]">
+                <h2 className="font-display text-2xl font-bold text-[#F3F5F8]">
                   {apiStatus === 'success'
-                    ? 'Solicitação Enviada com Sucesso!'
-                    : 'Dados da Proposta Registrados!'}
-                </h3>
-                
+                    ? 'Solicitação enviada com sucesso'
+                    : 'Dados da proposta registrados'}
+                </h2>
+
                 {apiStatus === 'server_unconfigured' ? (
-                  <div className="p-4 bg-[#211A2C] border border-amber-800/60 rounded-lg text-xs text-amber-200 max-w-lg mx-auto text-left space-y-1">
-                    <p className="font-semibold text-[#FF6B35]">Aviso de Configuração do Servidor:</p>
-                    <p className="text-amber-200/90 leading-relaxed">
-                      Seu pedido foi registrado! O envio de e-mails no servidor ainda aguarda ativação de chave. Para atendimento imediato, envie o resumo formatado abaixo diretamente pelo WhatsApp da SWALI.
+                  <div className="p-4 bg-[#080D1B] border border-[#FF7628]/40 rounded-lg text-xs text-[#F3F5F8]/85 max-w-lg mx-auto text-left space-y-1">
+                    <p className="font-semibold text-[#FF7628]">Atendimento imediato via WhatsApp:</p>
+                    <p className="leading-relaxed">
+                      Seu pedido foi registrado. Para retorno imediato, envie o resumo formatado abaixo diretamente para o WhatsApp comercial da SWALI.
                     </p>
                   </div>
                 ) : (
-                  <p className="text-sm text-[#F7F3EB]/80 max-w-lg mx-auto">
+                  <p className="text-sm text-[#F3F5F8]/80 max-w-lg mx-auto">
                     Recebemos seus dados e iniciaremos a análise técnica. Retornaremos pelo contato informado ({submittedData?.contactInfo}) em até 1 dia útil.
                   </p>
                 )}
               </div>
 
-              {/* Functional WhatsApp Bridge Button */}
-              <div className="p-6 bg-[#211A2C] rounded-xl border border-[#3D3A44] max-w-lg mx-auto text-left space-y-3 shadow-inner">
-                <div className="text-xs font-semibold text-[#F7F3EB]/90">
-                  Quer acelerar a resposta? Envie o resumo agora mesmo para o WhatsApp da SWALI:
+              <div className="p-6 bg-[#080D1B]/85 rounded-xl border border-[#F3F5F8]/10 max-w-lg mx-auto text-left space-y-3">
+                <div className="text-xs font-semibold text-[#F3F5F8]/90">
+                  Quer acelerar o retorno? Envie o resumo agora para o WhatsApp da SWALI:
                 </div>
                 <a
                   href={buildSwaliWhatsAppLink(buildSubmittedWhatsAppText())}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 text-xs font-semibold text-white bg-[#FF6B35] hover:bg-[#e85a26] rounded-lg transition-colors whitespace-nowrap shadow-md shadow-[#FF6B35]/25"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 text-xs font-semibold text-[#F3F5F8] bg-[#FF7628] hover:bg-[#e8651a] rounded-lg transition-colors whitespace-nowrap"
                 >
-                  <span>Enviar Resumo para o WhatsApp da SWALI</span>
-                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                  </svg>
+                  <span>Enviar resumo pelo WhatsApp</span>
                 </a>
               </div>
 
-              <div className="pt-4">
+              <div className="pt-2">
                 <button
+                  type="button"
                   onClick={() => {
                     setIsSubmitted(false);
                     setName('');
@@ -298,22 +301,18 @@ ${submittedData.description}`;
                     setTechnology('');
                     setSystemUrl('');
                   }}
-                  className="text-xs text-[#F7F3EB]/60 hover:text-[#F7F3EB] underline"
+                  className="text-xs text-[#F3F5F8]/60 hover:text-[#F3F5F8] underline cursor-pointer"
                 >
                   Enviar outra mensagem
                 </button>
               </div>
             </div>
           ) : (
-            /* Contact Form */
             <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-              
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                
-                {/* Nome */}
                 <div className="space-y-1.5">
-                  <label htmlFor="name" className="block text-xs font-semibold text-[#F7F3EB]">
-                    Seu nome completo <span className="text-[#FF6B35]">*</span>
+                  <label htmlFor="name" className="block text-xs font-semibold text-[#F3F5F8]">
+                    Seu nome completo <span className="text-[#FF7628]">*</span>
                   </label>
                   <input
                     id="name"
@@ -325,17 +324,14 @@ ${submittedData.description}`;
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Ex: Carlos Andrade"
-                    className="w-full px-3.5 py-2.5 bg-[#211A2C] border border-[#3D3A44] rounded-lg text-sm text-[#F7F3EB] placeholder-[#F7F3EB]/40 focus:border-[#FF6B35] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-[#080D1B]/85 border border-[#F3F5F8]/14 rounded-lg text-sm text-[#F3F5F8] placeholder-[#F3F5F8]/35 focus:border-[#245BFF] focus:outline-none"
                   />
-                  {errors.name && (
-                    <span className="text-[11px] text-red-400 block">{errors.name}</span>
-                  )}
+                  {errors.name && <span className="text-[11px] text-[#FF7628] block">{errors.name}</span>}
                 </div>
 
-                {/* Empresa */}
                 <div className="space-y-1.5">
-                  <label htmlFor="company" className="block text-xs font-semibold text-[#F7F3EB]">
-                    Nome da empresa <span className="text-[#F7F3EB]/50 font-normal">(opcional)</span>
+                  <label htmlFor="company" className="block text-xs font-semibold text-[#F3F5F8]">
+                    Nome da empresa <span className="text-[#F3F5F8]/50 font-normal">(opcional)</span>
                   </label>
                   <input
                     id="company"
@@ -346,18 +342,15 @@ ${submittedData.description}`;
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder="Ex: Minha Empresa Ltda"
-                    className="w-full px-3.5 py-2.5 bg-[#211A2C] border border-[#3D3A44] rounded-lg text-sm text-[#F7F3EB] placeholder-[#F7F3EB]/40 focus:border-[#FF6B35] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-[#080D1B]/85 border border-[#F3F5F8]/14 rounded-lg text-sm text-[#F3F5F8] placeholder-[#F3F5F8]/35 focus:border-[#245BFF] focus:outline-none"
                   />
                 </div>
-
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                
-                {/* E-mail ou WhatsApp */}
                 <div className="space-y-1.5">
-                  <label htmlFor="contactInfo" className="block text-xs font-semibold text-[#F7F3EB]">
-                    E-mail ou WhatsApp para contato <span className="text-[#FF6B35]">*</span>
+                  <label htmlFor="contactInfo" className="block text-xs font-semibold text-[#F3F5F8]">
+                    E-mail ou WhatsApp para contato <span className="text-[#FF7628]">*</span>
                   </label>
                   <input
                     id="contactInfo"
@@ -369,17 +362,16 @@ ${submittedData.description}`;
                     value={contactInfo}
                     onChange={(e) => setContactInfo(e.target.value)}
                     placeholder="Ex: (11) 93900-6541 ou seu@email.com"
-                    className="w-full px-3.5 py-2.5 bg-[#211A2C] border border-[#3D3A44] rounded-lg text-sm text-[#F7F3EB] placeholder-[#F7F3EB]/40 focus:border-[#FF6B35] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-[#080D1B]/85 border border-[#F3F5F8]/14 rounded-lg text-sm text-[#F3F5F8] placeholder-[#F3F5F8]/35 focus:border-[#245BFF] focus:outline-none"
                   />
                   {errors.contactInfo && (
-                    <span className="text-[11px] text-red-400 block">{errors.contactInfo}</span>
+                    <span className="text-[11px] text-[#FF7628] block">{errors.contactInfo}</span>
                   )}
                 </div>
 
-                {/* Serviço Desejado */}
                 <div className="space-y-1.5">
-                  <label htmlFor="serviceType" className="block text-xs font-semibold text-[#F7F3EB]">
-                    Serviço desejado <span className="text-[#FF6B35]">*</span>
+                  <label htmlFor="serviceType" className="block text-xs font-semibold text-[#F3F5F8]">
+                    Serviço desejado <span className="text-[#FF7628]">*</span>
                   </label>
                   <select
                     id="serviceType"
@@ -388,7 +380,7 @@ ${submittedData.description}`;
                     aria-label="Serviço desejado"
                     value={serviceType}
                     onChange={(e) => setServiceType(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-[#211A2C] border border-[#3D3A44] rounded-lg text-sm text-[#F7F3EB] focus:border-[#FF6B35] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-[#080D1B]/95 border border-[#F3F5F8]/14 rounded-lg text-sm text-[#F3F5F8] focus:border-[#245BFF] focus:outline-none"
                   >
                     {SWALI_CONFIG.services.map((svc) => (
                       <option key={svc.id} value={svc.id}>
@@ -398,14 +390,12 @@ ${submittedData.description}`;
                     <option value="outro">Outra Necessidade / Projeto Personalizado</option>
                   </select>
                 </div>
-
               </div>
 
-              {/* Tecnologias & URL do Sistema */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-1.5">
-                  <label htmlFor="technology" className="block text-xs font-semibold text-[#F7F3EB]">
-                    Tecnologias do projeto <span className="text-[#F7F3EB]/50 font-normal">(se conhecidas)</span>
+                  <label htmlFor="technology" className="block text-xs font-semibold text-[#F3F5F8]">
+                    Tecnologias do projeto <span className="text-[#F3F5F8]/50 font-normal">(se conhecidas)</span>
                   </label>
                   <input
                     id="technology"
@@ -415,14 +405,14 @@ ${submittedData.description}`;
                     aria-label="Tecnologias do projeto"
                     value={technology}
                     onChange={(e) => setTechnology(e.target.value)}
-                    placeholder="Ex: React, Node.js, Python, PHP, PostgreSQL..."
-                    className="w-full px-3.5 py-2.5 bg-[#211A2C] border border-[#3D3A44] rounded-lg text-sm text-[#F7F3EB] placeholder-[#F7F3EB]/40 focus:border-[#FF6B35] focus:outline-none"
+                    placeholder="Ex: React, Node.js, Python, PostgreSQL..."
+                    className="w-full px-3.5 py-2.5 bg-[#080D1B]/85 border border-[#F3F5F8]/14 rounded-lg text-sm text-[#F3F5F8] placeholder-[#F3F5F8]/35 focus:border-[#245BFF] focus:outline-none"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="systemUrl" className="block text-xs font-semibold text-[#F7F3EB]">
-                    URL do site ou sistema atual <span className="text-[#F7F3EB]/50 font-normal">(opcional)</span>
+                  <label htmlFor="systemUrl" className="block text-xs font-semibold text-[#F3F5F8]">
+                    URL do site ou sistema atual <span className="text-[#F3F5F8]/50 font-normal">(opcional)</span>
                   </label>
                   <input
                     id="systemUrl"
@@ -433,30 +423,29 @@ ${submittedData.description}`;
                     value={systemUrl}
                     onChange={(e) => setSystemUrl(e.target.value)}
                     placeholder="Ex: https://meusite.com.br"
-                    className="w-full px-3.5 py-2.5 bg-[#211A2C] border border-[#3D3A44] rounded-lg text-sm text-[#F7F3EB] placeholder-[#F7F3EB]/40 focus:border-[#FF6B35] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-[#080D1B]/85 border border-[#F3F5F8]/14 rounded-lg text-sm text-[#F3F5F8] placeholder-[#F3F5F8]/35 focus:border-[#245BFF] focus:outline-none"
                   />
                 </div>
               </div>
 
-              {/* Urgência / Prazo */}
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-[#F7F3EB]">
+                <span className="block text-xs font-semibold text-[#F3F5F8]">
                   Previsão ou urgência de início
-                </label>
-                <div className="grid grid-cols-3 gap-3">
+                </span>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {[
-                    { id: 'urgente', label: 'Imediato (este mês)' },
-                    { id: 'moderado', label: 'Próximos 30-60 dias' },
-                    { id: 'planejamento', label: 'Planejamento futuro' },
+                    { id: 'urgente' as const, label: 'Imediato (este mês)' },
+                    { id: 'moderado' as const, label: 'Próximos 30-60 dias' },
+                    { id: 'planejamento' as const, label: 'Planejamento futuro' },
                   ].map((p) => (
                     <button
                       type="button"
                       key={p.id}
-                      onClick={() => setUrgency(p.id as any)}
-                      className={`py-2 px-3 text-xs font-medium rounded-lg border transition-colors ${
+                      onClick={() => setUrgency(p.id)}
+                      className={`py-2.5 px-3 text-xs font-medium rounded-lg border transition-colors cursor-pointer ${
                         urgency === p.id
-                          ? 'border-[#FF6B35] bg-[#FF6B35]/20 text-[#FF6B35] font-semibold'
-                          : 'border-[#3D3A44] bg-[#211A2C] text-[#F7F3EB]/70 hover:border-[#3D3A44]'
+                          ? 'border-[#245BFF] bg-[#245BFF]/20 text-[#F3F5F8] font-semibold'
+                          : 'border-[#F3F5F8]/12 bg-[#080D1B]/75 text-[#F3F5F8]/70 hover:border-[#F3F5F8]/25'
                       }`}
                     >
                       {p.label}
@@ -465,10 +454,9 @@ ${submittedData.description}`;
                 </div>
               </div>
 
-              {/* Descrição do Projeto */}
               <div className="space-y-1.5">
-                <label htmlFor="description" className="block text-xs font-semibold text-[#F7F3EB]">
-                  Descrição do projeto ou gargalo atual <span className="text-[#FF6B35]">*</span>
+                <label htmlFor="description" className="block text-xs font-semibold text-[#F3F5F8]">
+                  Descrição do projeto ou gargalo atual <span className="text-[#FF7628]">*</span>
                 </label>
                 <textarea
                   id="description"
@@ -479,59 +467,47 @@ ${submittedData.description}`;
                   aria-label="Descrição do projeto ou gargalo atual"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Conte um pouco sobre como sua empresa opera hoje, o que precisa ser construído, refatorado ou corrigido..."
-                  className="w-full px-3.5 py-2.5 bg-[#211A2C] border border-[#3D3A44] rounded-lg text-sm text-[#F7F3EB] placeholder-[#F7F3EB]/40 focus:border-[#FF6B35] focus:outline-none"
+                  placeholder="Conte como sua empresa opera hoje e o que precisa ser construído, integrado ou modernizado..."
+                  className="w-full px-3.5 py-2.5 bg-[#080D1B]/85 border border-[#F3F5F8]/14 rounded-lg text-sm text-[#F3F5F8] placeholder-[#F3F5F8]/35 focus:border-[#245BFF] focus:outline-none"
                 />
                 {errors.description && (
-                  <span className="text-[11px] text-red-400 block">{errors.description}</span>
+                  <span className="text-[11px] text-[#FF7628] block">{errors.description}</span>
                 )}
               </div>
 
-              {/* Consentimento */}
-              <div className="pt-2">
-                <label className="flex items-start gap-3 cursor-pointer text-xs text-[#F7F3EB]/70">
+              <div className="pt-1">
+                <label className="flex items-start gap-3 cursor-pointer text-xs text-[#F3F5F8]/70">
                   <input
                     type="checkbox"
                     checked={consent}
                     onChange={(e) => setConsent(e.target.checked)}
-                    className="mt-0.5 rounded border-[#3D3A44] text-[#FF6B35] focus:ring-[#FF6B35]"
+                    className="mt-0.5 rounded border-[#F3F5F8]/25 accent-[#FF7628]"
                   />
                   <span>
                     Concordo em receber contato da equipe técnica da SWALI para envio da avaliação e esclarecimento de dúvidas sobre este projeto.
                   </span>
                 </label>
                 {errors.consent && (
-                  <span className="text-[11px] text-red-400 block mt-1">{errors.consent}</span>
+                  <span className="text-[11px] text-[#FF7628] block mt-1">{errors.consent}</span>
                 )}
               </div>
 
-              {/* Action Buttons */}
-              <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+              <div className="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex items-center justify-center gap-2 px-8 py-3.5 text-xs font-semibold text-white bg-[#FF6B35] hover:bg-[#e85a26] active:bg-[#d44e1d] rounded-lg transition-colors disabled:opacity-50 whitespace-nowrap shadow-lg shadow-[#FF6B35]/25"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-3.5 text-sm font-semibold text-[#F3F5F8] bg-[#FF7628] hover:bg-[#e8651a] rounded-xl transition-colors disabled:opacity-50 whitespace-nowrap cursor-pointer"
                 >
-                  {isSubmitting ? (
-                    <>
-                      <div className="w-4 h-4 border-2 border-white/20 border-t-white rounded-full animate-spin" />
-                      <span>Enviando solicitação...</span>
-                    </>
-                  ) : (
-                    <span>Enviar Solicitação de Avaliação</span>
-                  )}
+                  {isSubmitting ? 'Enviando solicitação...' : 'Enviar solicitação de avaliação'}
                 </button>
 
-                <span className="text-xs text-[#F7F3EB]/60 text-center sm:text-right font-mono">
+                <span className="text-xs text-[#F3F5F8]/55 text-center sm:text-right font-mono">
                   Retorno técnico em até 1 dia útil
                 </span>
               </div>
-
             </form>
           )}
-
         </div>
-
       </div>
     </div>
   );

@@ -1,5 +1,7 @@
 import React from 'react';
-import { SWALI_CONFIG, buildSwaliWhatsAppLink } from '../config/company';
+import { motion } from 'motion/react';
+import { ArrowRight, ArrowDownRight } from 'lucide-react';
+import { HeroSculpture3D } from './HeroSculpture3D';
 
 interface HeroProps {
   onOpenContact: () => void;
@@ -8,181 +10,123 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ onOpenContact, onExploreServices }) => {
   return (
-    <section className="relative bg-[#211A2C] text-[#F7F3EB] pt-14 pb-20 border-b border-[#3D3A44]/60 overflow-hidden">
-      {/* Background Subtle Architectural Grid */}
-      <div 
-        className="absolute inset-0 opacity-5 pointer-events-none" 
+    <section
+      aria-labelledby="hero-headline"
+      className="relative overflow-hidden bg-[#080D1B] pt-10 pb-20 sm:pt-16 sm:pb-28 lg:pt-20 lg:pb-32"
+    >
+      {/* Subtle volumetric studio light wash — disciplined, zero neon slop */}
+      <div
+        className="pointer-events-none absolute -top-40 left-1/4 w-[620px] h-[620px] rounded-full bg-[#245BFF]/12 blur-[140px]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -bottom-32 right-10 w-[440px] h-[440px] rounded-full bg-[#FF7628]/10 blur-[130px]"
+        aria-hidden="true"
+      />
+
+      {/* Minimal architectural horizon grid */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.04]"
         style={{
-          backgroundImage: `radial-gradient(circle at 1px 1px, #B7A5FF 1px, transparent 0)`,
-          backgroundSize: '36px 36px'
+          backgroundImage:
+            'linear-gradient(to right, #F3F5F8 1px, transparent 1px), linear-gradient(to bottom, #F3F5F8 1px, transparent 1px)',
+          backgroundSize: '72px 72px',
+          maskImage: 'radial-gradient(ellipse 75% 65% at 65% 45%, black 15%, transparent 80%)',
+          WebkitMaskImage: 'radial-gradient(ellipse 75% 65% at 65% 45%, black 15%, transparent 80%)',
         }}
         aria-hidden="true"
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Zero-Pill Quiet Header Trust Kicker */}
-        <div className="flex items-center gap-2 text-xs font-medium text-[#B7A5FF] mb-6 tracking-wide">
-          <span className="font-bold text-[#F7F3EB]">SWALI</span>
-          <span aria-hidden="true">·</span>
-          <span>Empresa de Tecnologia</span>
-          <span aria-hidden="true">·</span>
-          <span>Engenharia, Modernização & Produtos Próprios</span>
-          <span aria-hidden="true">·</span>
-          <span>Brasil</span>
-        </div>
-
-        {/* 2-Column Asymmetric Hero Split: LCP Ultra-Fast (Zero heavy network blockers) */}
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          
-          {/* Column 1: Editorial Value Proposition */}
-          <div className="lg:col-span-7 space-y-6">
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#F7F3EB] tracking-tight leading-[1.12]">
-              Tecnologia para construir, melhorar e <span className="text-[#FF6B35]">evoluir seu negócio</span>.
-            </h1>
+          {/* Editorial Copy Column */}
+          <div className="lg:col-span-6 space-y-8">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className="flex items-center gap-3 text-xs font-medium tracking-wide text-[#F3F5F8]/60"
+            >
+              <span className="text-[#FF7628] font-semibold">SWALI Tecnologia</span>
+              <span aria-hidden="true">·</span>
+              <span>Engenharia de Software Sob Medida</span>
+            </motion.div>
 
-            <p className="text-base sm:text-lg text-[#F7F3EB]/80 max-w-2xl leading-relaxed">
-              Desenvolvemos sites e sistemas sob medida, modernizamos software existente e ajudamos empresas a resolver problemas técnicos com soluções digitais bem construídas.
-            </p>
-
-            {/* Direct Dual CTAs */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-3">
-              <button
-                onClick={onOpenContact}
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm font-semibold text-white bg-[#FF6B35] hover:bg-[#e85a26] active:bg-[#d44e1d] rounded transition-colors shadow-lg shadow-[#FF6B35]/25 whitespace-nowrap shrink-0"
-              >
-                <span>Conversar sobre meu projeto</span>
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </button>
-
-              <button
-                onClick={onExploreServices}
-                className="inline-flex items-center justify-center px-6 py-3.5 text-sm font-semibold text-[#F7F3EB] bg-[#29272E] hover:bg-[#35323C] border border-[#3D3A44] rounded transition-colors whitespace-nowrap shrink-0"
-              >
-                Conhecer nossos serviços
-              </button>
-            </div>
-
-            {/* Micro-signals of direct technical service */}
-            <div className="pt-2 flex flex-wrap items-center gap-4 text-xs text-[#F7F3EB]/60">
-              <span className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#FF6B35]"></span>
-                <span className="text-[#F7F3EB]/80">Atendimento direto por engenheiros de software</span>
+            <motion.h1
+              id="hero-headline"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+              className="font-display font-extrabold text-[#F3F5F8] leading-[1.06] tracking-[-0.035em]"
+              style={{ fontSize: 'clamp(2.35rem, 4.4vw, 3.85rem)' }}
+            >
+              Tecnologia que transforma possibilidades em{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F3F5F8] via-[#8FB1FF] to-[#FF7628]">
+                soluções reais.
               </span>
-              <span>·</span>
-              <span>Retorno em até 1 dia útil</span>
-              <span>·</span>
-              <span>Sem jargões vazios</span>
-            </div>
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+              className="text-base sm:text-lg text-[#F3F5F8]/72 leading-relaxed max-w-xl"
+            >
+              Projetamos e desenvolvemos sistemas, plataformas e experiências digitais para resolver problemas reais e impulsionar negócios.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2"
+            >
+              <button
+                type="button"
+                onClick={onExploreServices}
+                className="group inline-flex items-center justify-center gap-2.5 px-7 py-4 text-sm font-semibold text-[#F3F5F8] bg-[#FF7628] hover:bg-[#e8651a] rounded-xl transition-all duration-200 whitespace-nowrap shadow-[0_14px_34px_-10px_rgba(255,118,40,0.55)] hover:-translate-y-0.5 cursor-pointer"
+              >
+                <span>Conheça nossas soluções</span>
+                <ArrowDownRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+              </button>
+
+              <button
+                type="button"
+                onClick={onOpenContact}
+                className="group inline-flex items-center justify-center gap-2.5 px-7 py-4 text-sm font-semibold text-[#F3F5F8] bg-[#111D36]/80 hover:bg-[#18294B] border border-[#F3F5F8]/14 hover:border-[#245BFF]/60 rounded-xl transition-all duration-200 whitespace-nowrap cursor-pointer"
+              >
+                <span>Fale com a SWALI</span>
+                <ArrowRight className="w-4 h-4 text-[#FF7628] transition-transform duration-200 group-hover:translate-x-1" />
+              </button>
+            </motion.div>
+
+            {/* Quiet grounded engineering footer-line (no pill boxes, no fake metrics) */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.34 }}
+              className="pt-6 border-t border-[#F3F5F8]/8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#F3F5F8]/55"
+            >
+              <span>Sistemas & Plataformas</span>
+              <span aria-hidden="true">·</span>
+              <span>Experiências Digitais</span>
+              <span aria-hidden="true">·</span>
+              <span>Automação & IA</span>
+              <span aria-hidden="true">·</span>
+              <span>Modernização de Legados</span>
+            </motion.div>
           </div>
 
-          {/* Column 2: Distinctive Geometric Technical Graphic (Fastest LCP - Zero Byte Delay) */}
-          <div className="lg:col-span-5">
-            <div className="bg-[#29272E] border border-[#3D3A44] rounded-xl p-6 sm:p-7 shadow-2xl relative">
-              
-              {/* Header of the architectural box */}
-              <div className="flex items-center justify-between pb-4 mb-5 border-b border-[#3D3A44] text-xs text-[#F7F3EB]/70">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#FF6B35]"></span>
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#B7A5FF]"></span>
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#3D3A44]"></span>
-                  <span className="font-mono text-[11px] text-[#F7F3EB]/80 ml-2">swali-core.architecture</span>
-                </div>
-                <span className="font-mono text-[10px] text-[#B7A5FF]">DUAS FRENTES ATIVAS</span>
-              </div>
-
-              {/* Two-Fronts Structural Display */}
-              <div className="space-y-4">
-                
-                {/* Front 1: Serviços de Engenharia */}
-                <div className="p-4 bg-[#211A2C] rounded-lg border border-[#3D3A44] space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#FF6B35] tracking-wide uppercase font-mono">01. Serviços Sob Medida</span>
-                    <span className="text-[11px] text-[#B7A5FF]">Demandas de Clientes</span>
-                  </div>
-                  <p className="text-xs text-[#F7F3EB]/85 leading-relaxed">
-                    Desenvolvimento de sites profissionais, sistemas empresariais, refatoração de código, auditorias técnicas e modernização de legados.
-                  </p>
-                  <div className="text-[11px] text-[#F7F3EB]/60 flex items-center gap-2 pt-1">
-                    <span>› Escopo fechado</span>
-                    <span>› Sem surpresas</span>
-                    <span>› Código limpo</span>
-                  </div>
-                </div>
-
-                {/* Front 2: Produtos Próprios */}
-                <div className="p-4 bg-[#211A2C] rounded-lg border border-[#3D3A44] space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#B7A5FF] tracking-wide uppercase font-mono">02. Produtos Digitais Próprios</span>
-                    <span className="text-[11px] text-[#FF6B35]">Pesquisa & SaaS</span>
-                  </div>
-                  <p className="text-xs text-[#F7F3EB]/85 leading-relaxed">
-                    Plataformas proprietárias em desenvolvimento: automação de repasses financeiros e gestão em tempo real de filas e chamadas.
-                  </p>
-                  <div className="text-[11px] text-[#F7F3EB]/60 flex items-center gap-2 pt-1">
-                    <span>› Engenharia própria</span>
-                    <span>› Em homologação</span>
-                  </div>
-                </div>
-
-              </div>
-
-              {/* Direct WhatsApp Instant Trigger */}
-              <div className="mt-5 pt-4 border-t border-[#3D3A44] flex items-center justify-between text-xs">
-                <span className="text-[#F7F3EB]/70">Dúvidas rápidas de escopo?</span>
-                <a
-                  href={buildSwaliWhatsAppLink()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-[#FF6B35] hover:text-[#e85a26] inline-flex items-center gap-1.5 transition-colors"
-                >
-                  <span>Chamar no WhatsApp</span>
-                  <span>→</span>
-                </a>
-              </div>
-
-            </div>
-          </div>
-
+          {/* 3D Sculptural Focal Anchor */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-6 relative"
+          >
+            <HeroSculpture3D />
+          </motion.div>
         </div>
-
-        {/* 4-Item Full-Width Capability Strip Below the Split */}
-        <div className="mt-16 pt-8 border-t border-[#3D3A44]/60 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="space-y-1">
-            <div className="text-xs uppercase tracking-wider font-semibold font-mono text-[#FF6B35]">01. Construção</div>
-            <div className="text-sm font-bold text-[#F7F3EB]">Sites & Sistemas Web</div>
-            <p className="text-xs text-[#F7F3EB]/70 leading-relaxed">
-              Da criação de uma landing page veloz à engenharia de um sistema empresarial completo.
-            </p>
-          </div>
-
-          <div className="space-y-1">
-            <div className="text-xs uppercase tracking-wider font-semibold font-mono text-[#B7A5FF]">02. Modernização</div>
-            <div className="text-sm font-bold text-[#F7F3EB]">Sistemas Legados</div>
-            <p className="text-xs text-[#F7F3EB]/70 leading-relaxed">
-              Atualização gradual de tecnologias antigas sem a ilusão de reescrever tudo do zero.
-            </p>
-          </div>
-
-          <div className="space-y-1">
-            <div className="text-xs uppercase tracking-wider font-semibold font-mono text-[#FF6B35]">03. Qualidade</div>
-            <div className="text-sm font-bold text-[#F7F3EB]">Refatoração de Código</div>
-            <p className="text-xs text-[#F7F3EB]/70 leading-relaxed">
-              Organização, desacoplamento e clareza para bases de código difíceis de manter.
-            </p>
-          </div>
-
-          <div className="space-y-1">
-            <div className="text-xs uppercase tracking-wider font-semibold font-mono text-[#B7A5FF]">04. Diagnóstico</div>
-            <div className="text-sm font-bold text-[#F7F3EB]">Auditoria & Performance</div>
-            <p className="text-xs text-[#F7F3EB]/70 leading-relaxed">
-              Identificação precisa de lentidão, Core Web Vitals, falhas de SEO e quebras de interface.
-            </p>
-          </div>
-        </div>
-
       </div>
     </section>
   );

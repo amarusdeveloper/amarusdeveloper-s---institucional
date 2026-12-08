@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { SWALI_CONFIG } from '../config/company';
+import React, { useState, useEffect } from 'react';
 import { SwaliLogo } from './SwaliLogo';
+import { Menu, X } from 'lucide-react';
 
 export type ActiveView = 'home' | 'services' | 'service-detail' | 'legacy-modernization' | 'about' | 'contact' | 'privacy' | 'terms';
 
@@ -13,172 +13,173 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({ activeView, setActiveView, onOpenContact }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const handleNavClick = (view: ActiveView, sectionHash?: string) => {
     setActiveView(view);
     setMobileMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
     if (sectionHash && view === 'home') {
       setTimeout(() => {
         const el = document.querySelector(sectionHash);
         if (el) {
           el.scrollIntoView({ behavior: 'smooth' });
         }
-      }, 100);
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-[#211A2C]/95 backdrop-blur-md border-b border-[#3D3A44]/60 transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-8 h-20">
-          
-          {/* Zone 1: Single Brand Element Wordmark & Symbol */}
+    <header
+      className={`sticky top-0 z-50 transition-colors duration-200 ${
+        scrolled
+          ? 'bg-[#080D1B]/90 backdrop-blur-xl border-b border-[#F3F5F8]/8'
+          : 'bg-[#080D1B]/65 backdrop-blur-md border-b border-transparent'
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <div className="flex items-center justify-between gap-8 h-18 sm:h-20">
+          {/* Zone 1: Brand wordmark (single-line) */}
           <button
+            type="button"
             onClick={() => handleNavClick('home')}
-            className="flex items-center gap-3 text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B35] rounded-sm py-1"
-            aria-label="SWALI Tecnologia - Ir para a página inicial"
+            className="group inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7628] rounded-lg py-1"
+            aria-label="SWALI Tecnologia — Página inicial"
           >
             <SwaliLogo size="md" />
           </button>
 
-          {/* Zone 2: Navigation Links (Single-Line, Whitespace-Nowrap) */}
-          <nav className="hidden lg:flex items-center gap-7 text-sm font-medium" aria-label="Navegação Principal">
+          {/* Zone 2: Minimalist single-line navigation links */}
+          <nav
+            className="hidden md:flex items-center gap-8 text-sm font-medium"
+            aria-label="Navegação Principal"
+          >
             <button
-              onClick={() => handleNavClick('home')}
-              className={`whitespace-nowrap shrink-0 transition-colors py-1 relative ${
-                activeView === 'home'
-                  ? 'text-[#F7F3EB] font-semibold after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-[#FF6B35]'
-                  : 'text-[#F7F3EB]/70 hover:text-[#F7F3EB]'
-              }`}
+              type="button"
+              onClick={() => handleNavClick('home', '#solucoes')}
+              className="whitespace-nowrap shrink-0 text-[#F3F5F8]/75 hover:text-[#F3F5F8] transition-colors py-1"
             >
-              Início
+              Soluções
             </button>
             <button
+              type="button"
+              onClick={() => handleNavClick('home', '#produtos')}
+              className="whitespace-nowrap shrink-0 text-[#F3F5F8]/75 hover:text-[#F3F5F8] transition-colors py-1"
+            >
+              Produtos
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNavClick('home', '#abordagem')}
+              className="whitespace-nowrap shrink-0 text-[#F3F5F8]/75 hover:text-[#F3F5F8] transition-colors py-1"
+            >
+              Abordagem
+            </button>
+            <button
+              type="button"
               onClick={() => handleNavClick('services')}
-              className={`whitespace-nowrap shrink-0 transition-colors py-1 relative ${
+              className={`whitespace-nowrap shrink-0 transition-colors py-1 ${
                 activeView === 'services' || activeView === 'service-detail'
-                  ? 'text-[#F7F3EB] font-semibold after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-[#FF6B35]'
-                  : 'text-[#F7F3EB]/70 hover:text-[#F7F3EB]'
+                  ? 'text-[#F3F5F8] font-semibold'
+                  : 'text-[#F3F5F8]/75 hover:text-[#F3F5F8]'
               }`}
             >
-              Catálogo de Serviços
+              Catálogo
             </button>
             <button
-              onClick={() => handleNavClick('legacy-modernization')}
-              className={`whitespace-nowrap shrink-0 transition-colors py-1 relative ${
-                activeView === 'legacy-modernization'
-                  ? 'text-[#F7F3EB] font-semibold after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-[#FF6B35]'
-                  : 'text-[#F7F3EB]/70 hover:text-[#F7F3EB]'
-              }`}
-            >
-              Sistemas Legados & Refatoração
-            </button>
-            <button
-              onClick={() => handleNavClick('home', '#produtos-proprios')}
-              className="text-[#F7F3EB]/70 hover:text-[#F7F3EB] whitespace-nowrap shrink-0 transition-colors py-1"
-            >
-              Produtos Próprios
-            </button>
-            <button
+              type="button"
               onClick={() => handleNavClick('about')}
-              className={`whitespace-nowrap shrink-0 transition-colors py-1 relative ${
+              className={`whitespace-nowrap shrink-0 transition-colors py-1 ${
                 activeView === 'about'
-                  ? 'text-[#F7F3EB] font-semibold after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-[#FF6B35]'
-                  : 'text-[#F7F3EB]/70 hover:text-[#F7F3EB]'
+                  ? 'text-[#F3F5F8] font-semibold'
+                  : 'text-[#F3F5F8]/75 hover:text-[#F3F5F8]'
               }`}
             >
-              Sobre a SWALI
-            </button>
-            <button
-              onClick={() => handleNavClick('contact')}
-              className={`whitespace-nowrap shrink-0 transition-colors py-1 relative ${
-                activeView === 'contact'
-                  ? 'text-[#F7F3EB] font-semibold after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-[#FF6B35]'
-                  : 'text-[#F7F3EB]/70 hover:text-[#F7F3EB]'
-              }`}
-            >
-              Contato
+              Sobre
             </button>
           </nav>
 
           {/* Zone 3: Single Primary Action */}
           <div className="flex items-center gap-3 shrink-0">
             <button
-              onClick={onOpenContact}
-              className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold tracking-wide text-white bg-[#FF6B35] hover:bg-[#e85a26] active:bg-[#d44e1d] rounded transition-colors whitespace-nowrap shrink-0 shadow-sm shadow-[#FF6B35]/20"
-            >
-              Conversar sobre meu projeto
-            </button>
-
-            {/* Mobile menu button */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 text-[#F7F3EB]/70 hover:text-white rounded-md hover:bg-[#29272E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B35]"
-              aria-label={mobileMenuOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação'}
-              aria-expanded={mobileMenuOpen}
-            >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                {mobileMenuOpen ? (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-                ) : (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
-                )}
-              </svg>
-            </button>
-          </div>
-
-        </div>
-      </div>
-
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-[#3D3A44] bg-[#211A2C] px-4 pt-3 pb-6 space-y-2">
-          <button
-            onClick={() => handleNavClick('home')}
-            className="block w-full text-left py-2.5 px-3 rounded text-sm font-medium text-[#F7F3EB] hover:bg-[#29272E]"
-          >
-            Início
-          </button>
-          <button
-            onClick={() => handleNavClick('services')}
-            className="block w-full text-left py-2.5 px-3 rounded text-sm font-medium text-[#F7F3EB] hover:bg-[#29272E]"
-          >
-            Catálogo de Serviços
-          </button>
-          <button
-            onClick={() => handleNavClick('legacy-modernization')}
-            className="block w-full text-left py-2.5 px-3 rounded text-sm font-medium text-[#F7F3EB] hover:bg-[#29272E]"
-          >
-            Sistemas Legados & Refatoração
-          </button>
-          <button
-            onClick={() => handleNavClick('home', '#produtos-proprios')}
-            className="block w-full text-left py-2.5 px-3 rounded text-sm font-medium text-[#F7F3EB] hover:bg-[#29272E]"
-          >
-            Produtos SaaS Próprios
-          </button>
-          <button
-            onClick={() => handleNavClick('about')}
-            className="block w-full text-left py-2.5 px-3 rounded text-sm font-medium text-[#F7F3EB] hover:bg-[#29272E]"
-          >
-            Sobre a SWALI
-          </button>
-          <button
-            onClick={() => handleNavClick('contact')}
-            className="block w-full text-left py-2.5 px-3 rounded text-sm font-medium text-[#F7F3EB] hover:bg-[#29272E]"
-          >
-            Falar com a Equipe
-          </button>
-          <div className="pt-2">
-            <button
+              type="button"
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenContact();
               }}
-              className="w-full py-2.5 px-4 text-center text-sm font-semibold text-white bg-[#FF6B35] hover:bg-[#e85a26] rounded shadow-md"
+              className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-[#F3F5F8] bg-[#FF7628] hover:bg-[#e8651a] rounded-lg transition-all duration-200 whitespace-nowrap shrink-0 shadow-[0_8px_24px_-6px_rgba(255,118,40,0.45)] hover:-translate-y-0.5 cursor-pointer"
             >
-              Conversar sobre meu projeto
+              Fale com a SWALI
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-[#F3F5F8] hover:bg-[#111D36] transition-colors"
+              aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Navigation Drawer */}
+      {mobileMenuOpen && (
+        <div className="md:hidden bg-[#080D1B]/98 border-t border-[#F3F5F8]/10 px-5 py-6 space-y-2">
+          <button
+            type="button"
+            onClick={() => handleNavClick('home', '#solucoes')}
+            className="block w-full text-left py-3 px-3 rounded-lg text-base font-medium text-[#F3F5F8]/85 hover:bg-[#111D36] hover:text-[#F3F5F8]"
+          >
+            Soluções
+          </button>
+          <button
+            type="button"
+            onClick={() => handleNavClick('home', '#produtos')}
+            className="block w-full text-left py-3 px-3 rounded-lg text-base font-medium text-[#F3F5F8]/85 hover:bg-[#111D36] hover:text-[#F3F5F8]"
+          >
+            Produtos
+          </button>
+          <button
+            type="button"
+            onClick={() => handleNavClick('home', '#abordagem')}
+            className="block w-full text-left py-3 px-3 rounded-lg text-base font-medium text-[#F3F5F8]/85 hover:bg-[#111D36] hover:text-[#F3F5F8]"
+          >
+            Abordagem
+          </button>
+          <button
+            type="button"
+            onClick={() => handleNavClick('services')}
+            className="block w-full text-left py-3 px-3 rounded-lg text-base font-medium text-[#F3F5F8]/85 hover:bg-[#111D36] hover:text-[#F3F5F8]"
+          >
+            Catálogo de Serviços
+          </button>
+          <button
+            type="button"
+            onClick={() => handleNavClick('about')}
+            className="block w-full text-left py-3 px-3 rounded-lg text-base font-medium text-[#F3F5F8]/85 hover:bg-[#111D36] hover:text-[#F3F5F8]"
+          >
+            Sobre a SWALI
+          </button>
+          <div className="pt-3">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenContact();
+              }}
+              className="w-full py-3.5 px-5 text-sm font-semibold text-[#F3F5F8] bg-[#FF7628] hover:bg-[#e8651a] rounded-lg transition-colors"
+            >
+              Fale com a SWALI
             </button>
           </div>
         </div>

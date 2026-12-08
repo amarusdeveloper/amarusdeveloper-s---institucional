@@ -5,44 +5,128 @@
     --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
-    
-    /* SWALI Brand Design Tokens */
-    --color-plum: #211A2C;
-    --color-graphite: #29272E;
-    --color-ivory: #F7F3EB;
-    --color-orange: #FF6B35;
-    --color-lavender: #B7A5FF;
-    --color-white: #FFFFFF;
+
+    /* SWALI 2026 Visual Identity Tokens */
+    --color-midnight: #080D1B;
+    --color-deep-blue: #111D36;
+    --color-electric-blue: #245BFF;
+    --color-swali-orange: #FF7628;
+    --color-off-white: #F3F5F8;
+  }
+
+  html {
+    background-color: var(--color-midnight);
+    color: var(--color-off-white);
+    scroll-behavior: smooth;
   }
 
   body {
     font-family: var(--font-body);
-    color: var(--color-ivory);
-    background-color: var(--color-plum);
+    color: var(--color-off-white);
+    background-color: var(--color-midnight);
     overflow-x: hidden;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    letter-spacing: -0.025em;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
 }
 
-/* Tabular numerals for data and metrics */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Accessible focus ring with brand orange */
-button:focus-visible, 
-a:focus-visible, 
-input:focus-visible, 
-textarea:focus-visible, 
+/* 3D Perspective & Glass Surface Utilities */
+.scene-3d {
+  perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.glass-surface {
+  background: linear-gradient(145deg, rgba(17, 29, 54, 0.72), rgba(8, 13, 27, 0.86));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(243, 245, 248, 0.09);
+  box-shadow:
+    0 24px 60px -16px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 0 rgba(243, 245, 248, 0.1);
+}
+
+.glass-plane {
+  background: linear-gradient(135deg, rgba(25, 42, 78, 0.76), rgba(11, 19, 38, 0.9));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(243, 245, 248, 0.12);
+  box-shadow:
+    0 25px 50px -12px rgba(2, 6, 18, 0.85),
+    inset 0 1px 0 0 rgba(243, 245, 248, 0.16);
+}
+
+/* Subtle Ambient Motion (Compositor-only: transform & opacity) */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulseRay {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scaleY(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scaleY(1.06);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+.animate-orbit-slow {
+  animation: orbitSpin 28s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbitSpin 36s linear infinite reverse;
+}
+
+/* Accessible focus ring */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid #FF6B35;
+  outline: 2px solid #FF7628;
   outline-offset: 2px;
 }
 

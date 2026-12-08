@@ -1,11 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" fill="none">
-  <!-- Symbol -->
-  <rect x="2" y="6" width="48" height="48" rx="12" fill="#211A2C" stroke="#3D3A44" stroke-width="1.5"/>
-  <path d="M34 20H20C17.2386 20 15 22.2386 15 25V25.5C15 28.2614 17.2386 30.5 20 30.5H30C32.7614 30.5 35 32.7386 35 35.5V36C35 38.7614 32.7614 41 30 41H15" stroke="#FF6B35" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="34" cy="20" r="2.8" fill="#B7A5FF"/>
-  <circle cx="15" cy="41" r="2.8" fill="#B7A5FF"/>
-  
-  <!-- Wordmark -->
-  <text x="64" y="34" fill="#F7F3EB" font-family="Plus Jakarta Sans, sans-serif" font-size="24" font-weight="800" letter-spacing="-0.03em">SWALI</text>
-  <text x="65" y="47" fill="#B7A5FF" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" letter-spacing="0.16em">TECNOLOGIA</text>
+  <defs>
+    <linearGradient id="bg" x1="2" y1="6" x2="50" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#17284B"/>
+      <stop offset="100%" stop-color="#080D1B"/>
+    </linearGradient>
+    <linearGradient id="stroke" x1="15" y1="20" x2="35" y2="41" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF7628"/>
+      <stop offset="100%" stop-color="#245BFF"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="6" width="48" height="48" rx="12" fill="url(#bg)" stroke="#245BFF" stroke-opacity="0.35" stroke-width="1.5"/>
+  <path d="M34 20H20C17.2386 20 15 22.2386 15 25V25.5C15 28.2614 17.2386 30.5 20 30.5H30C32.7614 30.5 35 32.7386 35 35.5V36C35 38.7614 32.7614 41 30 41H16" stroke="url(#stroke)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="34" cy="20" r="2.8" fill="#FF7628"/>
+  <circle cx="16" cy="41" r="2.8" fill="#245BFF"/>
+  <text x="64" y="37" fill="#F3F5F8" font-family="Plus Jakarta Sans, sans-serif" font-size="25" font-weight="800" letter-spacing="-0.03em">SWALI</text>
 </svg>

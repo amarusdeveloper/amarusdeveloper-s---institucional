@@ -1,62 +1,67 @@
 import React from 'react';
 
 interface SwaliLogoProps {
-  variant?: 'full' | 'symbol' | 'horizontal';
+  variant?: 'full' | 'symbol' | 'compact';
   className?: string;
-  theme?: 'dark' | 'light';
   size?: 'sm' | 'md' | 'lg';
 }
 
 export const SwaliLogo: React.FC<SwaliLogoProps> = ({
-  variant = 'full',
+  variant = 'compact',
   className = '',
-  theme = 'dark',
   size = 'md',
 }) => {
-  const iconSize = size === 'sm' ? 28 : size === 'lg' ? 44 : 36;
-  const textSize = size === 'sm' ? 'text-lg' : size === 'lg' ? 'text-2xl' : 'text-xl';
-  const textColor = theme === 'light' ? 'text-[#211A2C]' : 'text-[#F7F3EB]';
+  const iconSize = size === 'sm' ? 28 : size === 'lg' ? 42 : 34;
+  const textSize = size === 'sm' ? 'text-base' : size === 'lg' ? 'text-2xl' : 'text-lg';
 
   return (
-    <div className={`inline-flex items-center gap-3 select-none ${className}`}>
-      {/* Geometric Symbol: Interlocking geometric polygons representing building, refactoring & structure */}
+    <span className={`inline-flex items-center gap-2.5 select-none whitespace-nowrap shrink-0 ${className}`}>
       <svg
         width={iconSize}
         height={iconSize}
         viewBox="0 0 40 40"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="shrink-0 transition-transform group-hover:scale-105 duration-200"
+        className="shrink-0 transition-transform duration-200 group-hover:scale-105"
         aria-hidden="true"
       >
-        {/* Outer structural rounded square */}
-        <rect width="40" height="40" rx="9" fill="#29272E" stroke="#3D3A44" strokeWidth="1" />
-        
-        {/* Geometric S-shaped faceted glyph in brand Orange and Lavender */}
+        <defs>
+          <linearGradient id="swaliBg" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#17284B" />
+            <stop offset="100%" stopColor="#080D1B" />
+          </linearGradient>
+          <linearGradient id="swaliStroke" x1="11" y1="10" x2="29" y2="30" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#FF7628" />
+            <stop offset="55%" stopColor="#FF9152" />
+            <stop offset="100%" stopColor="#245BFF" />
+          </linearGradient>
+        </defs>
+        <rect
+          x="1"
+          y="1"
+          width="38"
+          height="38"
+          rx="10"
+          fill="url(#swaliBg)"
+          stroke="rgba(243,245,248,0.14)"
+          strokeWidth="1"
+        />
         <path
-          d="M28 12H16C13.7909 12 12 13.7909 12 16V17C12 19.2091 13.7909 21 16 21H24C26.2091 21 28 22.7909 28 25V26C28 28.2091 26.2091 30 24 30H12"
-          stroke="#FF6B35"
+          d="M27.5 12H16C13.7909 12 12 13.7909 12 16V16.5C12 18.7091 13.7909 20.5 16 20.5H24C26.2091 20.5 28 22.2909 28 24.5V25C28 27.2091 26.2091 29 24 29H12.5"
+          stroke="url(#swaliStroke)"
           strokeWidth="3.2"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        
-        {/* Lavender architectural accent node */}
-        <circle cx="28" cy="12" r="2.5" fill="#B7A5FF" />
-        <circle cx="12" cy="30" r="2.5" fill="#B7A5FF" />
+        <circle cx="27.5" cy="12" r="2.2" fill="#FF7628" />
+        <circle cx="12.5" cy="29" r="2.2" fill="#245BFF" />
       </svg>
 
-      {/* Typographic Wordmark */}
       {variant !== 'symbol' && (
-        <div className="flex flex-col">
-          <span className={`font-extrabold tracking-tight font-display ${textSize} ${textColor} leading-none`}>
-            SWALI
-          </span>
-          <span className="text-[10px] tracking-wider uppercase font-mono text-[#B7A5FF] opacity-90 mt-1">
-            Tecnologia
-          </span>
-        </div>
+        <span className={`font-display font-extrabold tracking-tight text-[#F3F5F8] leading-none ${textSize}`}>
+          SWALI
+        </span>
       )}
-    </div>
+    </span>
   );
 };

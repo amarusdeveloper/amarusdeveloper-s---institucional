@@ -6,14 +6,14 @@
 import React, { useState } from 'react';
 import { Header, ActiveView } from './components/Header';
 import { Hero } from './components/Hero';
-import { ProblemSection } from './components/ProblemSection';
-import { ServicesBento } from './components/ServicesBento';
-import { SegmentSolutions } from './components/SegmentSolutions';
-import { SaaSProducts } from './components/SaaSProducts';
-import { WorkProcess } from './components/WorkProcess';
+import { SolutionsShowcase } from './components/SolutionsShowcase';
+import { ProprietaryProducts3D } from './components/ProprietaryProducts3D';
+import { ApproachSection } from './components/ApproachSection';
+import { ConversionCTA } from './components/ConversionCTA';
 import { ServicesDetailView } from './components/ServicesDetailView';
 import { AboutView } from './components/AboutView';
 import { ContactView } from './components/ContactView';
+import { LegalView } from './components/LegalView';
 import { Footer } from './components/Footer';
 import { WhatsAppFloatingButton } from './components/WhatsAppFloatingButton';
 
@@ -27,36 +27,45 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleOpenServiceDetail = (serviceId?: string) => {
+    setTargetServiceId(serviceId);
+    setActiveView('services');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleNavigate = (view: ActiveView, sectionHash?: string) => {
     setActiveView(view);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
     if (sectionHash && view === 'home') {
       setTimeout(() => {
         const el = document.querySelector(sectionHash);
         if (el) {
           el.scrollIntoView({ behavior: 'smooth' });
         }
-      }, 100);
+      }, 80);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-blue-600 selection:text-white">
-      {/* Top Bar Header with 3-Zone Contract */}
+    <div className="min-h-screen bg-[#080D1B] text-[#F3F5F8] flex flex-col font-sans selection:bg-[#245BFF] selection:text-[#F3F5F8]">
+      {/* 1. Header */}
       <Header
         activeView={activeView}
         setActiveView={setActiveView}
+        onSelectService={(serviceId) => handleOpenServiceDetail(serviceId)}
         onOpenContact={() => handleOpenContact()}
       />
 
-      {/* Main View Router */}
+      {/* Main Content */}
       <main className="flex-1">
         {activeView === 'home' && (
           <>
+            {/* 2. Hero */}
             <Hero
               onOpenContact={() => handleOpenContact()}
               onExploreServices={() => {
-                const el = document.querySelector('#servicos');
+                const el = document.querySelector('#solucoes');
                 if (el) {
                   el.scrollIntoView({ behavior: 'smooth' });
                 } else {
@@ -65,24 +74,33 @@ export default function App() {
               }}
             />
 
-            <ProblemSection onSelectService={(serviceId) => handleOpenContact(serviceId)} />
-
-            <ServicesBento
-              onViewAllServices={() => handleNavigate('services')}
+            {/* 3. Soluções */}
+            <SolutionsShowcase
               onSelectService={(serviceId) => handleOpenContact(serviceId)}
-              onOpenContactWithService={(serviceId) => handleOpenContact(serviceId)}
+              onViewAllServices={() => handleOpenServiceDetail()}
             />
 
-            <SegmentSolutions />
+            {/* 4. Produtos próprios */}
+            <ProprietaryProducts3D
+              onOpenContact={(serviceId) => handleOpenContact(serviceId)}
+            />
 
-            <SaaSProducts />
+            {/* 5. Diferenciais e abordagem */}
+            <ApproachSection
+              onOpenAbout={() => handleNavigate('about')}
+              onSelectService={(serviceId) => handleOpenServiceDetail(serviceId)}
+            />
 
-            <WorkProcess onOpenContact={() => handleOpenContact()} />
+            {/* 6. CTA de contato */}
+            <ConversionCTA
+              onOpenFullContact={() => handleOpenContact()}
+            />
           </>
         )}
 
-        {activeView === 'services' && (
+        {(activeView === 'services' || activeView === 'service-detail') && (
           <ServicesDetailView
+            initialServiceId={targetServiceId}
             onBackToHome={() => handleNavigate('home')}
             onOpenContactWithService={(serviceId) => handleOpenContact(serviceId)}
           />
@@ -101,12 +119,23 @@ export default function App() {
             onBackToHome={() => handleNavigate('home')}
           />
         )}
+
+        {activeView === 'privacy' && (
+          <LegalView type="privacy" onBackToHome={() => handleNavigate('home')} />
+        )}
+
+        {activeView === 'terms' && (
+          <LegalView type="terms" onBackToHome={() => handleNavigate('home')} />
+        )}
       </main>
 
-      {/* Corporate Quiet Footer */}
-      <Footer onNavigate={handleNavigate} />
+      {/* 7. Footer */}
+      <Footer
+        onNavigate={handleNavigate}
+        onSelectService={(serviceId) => handleOpenServiceDetail(serviceId)}
+      />
 
-      {/* Discrete Floating Conversion Hook */}
+      {/* Floating WhatsApp Hook */}
       {activeView !== 'contact' && <WhatsAppFloatingButton />}
     </div>
   );
